@@ -30,6 +30,21 @@ const local = Object.fromEntries(await Promise.all(
 ));
 const credentials = local[`${namespace}-credentials.json`];
 const journal = local[`${namespace}.json`];
+const disposableNamespace = 'pfqa-202611270002';
+const disposablePath = resolve(privateRoot, `${disposableNamespace}-batch.json`);
+const disposable = await readFile(disposablePath, 'utf8').then(JSON.parse).catch(error => {
+  if (error.code === 'ENOENT') return null;
+  throw error;
+});
+if (disposable) {
+  assert.equal((await stat(disposablePath)).mode & 0o077, 0);
+  assert.ok(disposable.namespace === disposableNamespace && disposable.complete
+    && disposable.baseline_preserved, 'Disposable batch is unresolved.');
+  for (const key of ['work', 'sole-owner', 'project', 'task']) {
+    assert.match(disposable.records[key], /^[0-9a-f-]{36}$/i);
+  }
+}
+
 assert.equal(Object.keys(credentials).length, 6);
 assert.equal(journal.pending, null);
 for (const [alias, account] of Object.entries(credentials)) {
@@ -94,7 +109,7 @@ function session(alias) {
 async function screenshot(page, id) {
   await page.screenshot({
     path: resolve(output, `${id}.png`),
-    mask: [page.locator('.sidebar-account'), page.locator('#profile-settings')],
+    mask: [page.locator('.sidebar-account'), page.locator('#profile-settings'), page.locator('.project-identifier')],
     timeout: 6500,
   });
 }
@@ -246,9 +261,11 @@ try {
 
   for (const [alias, own] of [['member-a1', tenantA], ['member-b', tenantB]]) {
     await apiCase(`AUT-SEC-001-${alias}`, 'TC-SEC-001 subset', alias,
-      'Workspace and project listings contain only the authenticated fixture tenant.', async get => {
+      'Workspace listings contain only the approved memberships and the baseline project list is unchanged.', async get => {
         const organizations = await get('/api/organizations');
-        assert.deepEqual(organizations.items.map(x => x.id), [own]);
+        const expectedMemberships = [own];
+        if (disposable && own === tenantA) expectedMemberships.push(disposable.records.work);
+        assert.deepEqual(organizations.items.map(x => x.id).sort(), expectedMemberships.sort());
         const projects = await get(`/api/organizations/${own}/projects`);
         const expected = own === tenantA ? ['a1', 'a2'] : ['b1'];
         assert.deepEqual(projects.items.map(x => x.name).sort(), expected.map(label));
@@ -268,6 +285,66 @@ try {
       assert.ok(chats.some(x => x.name === label('public-a') && x.visibility === 'PUBLIC'));
       assert.ok(!chats.some(x => x.name === label('private-a')));
     });
+  if (disposable) {
+    const org = disposable.records.work;
+    const project = disposable.records.project;
+    const workspace = (page, view, id = org) => page.goto(
+      `${frontend}/dashboard?${new URLSearchParams({ view, organizationId: id })}`,
+    );
+    await browserCase('AUT-B2-ORG-001', 'TC-ORG-001 result', 'owner-a',
+      'Both disposable organizations are available to Owner A and show the OWNER role.', async page => {
+        for (const key of ['work', 'sole-owner']) {
+          await workspace(page, 'overview', disposable.records[key]);
+          const main = page.locator('main');
+          await visible(main.locator('.workspace-page-header').getByText(`${disposableNamespace}-${key}`, { exact: true }));
+          await visible(main.getByText('OWNER', { exact: true }).first());
+        }
+      });
+    await browserCase('AUT-B2-PRJ-001', 'TC-PRJ-001 result', 'member-a1',
+      'Member A1 sees the renamed disposable project and no project-creation action.', async page => {
+        await workspace(page, 'projects');
+        const main = page.locator('main');
+        await visible(main.getByRole('heading', { name: 'Project library' }));
+        await visible(main.getByRole('button', { name: `Open ${disposableNamespace}-functional-renamed task board` }));
+        assert.equal(await main.getByRole('button', { name: 'New Project' }).count(), 0);
+      });
+    await browserCase('AUT-B2-TASK-002', 'TC-TASK-001 and TC-TASK-002 result', 'member-a1',
+      'My Tasks shows the assigned disposable task with the saved In Review status.', async page => {
+        await workspace(page, 'tasks');
+        const taskName = `${disposableNamespace}-default-task`;
+        await visible(page.getByText(taskName, { exact: true }));
+        const status = page.locator('.my-task-row').filter({ hasText: taskName }).locator('.my-task-status select');
+        assert.equal(await status.inputValue(), 'IN_REVIEW');
+      });
+    await browserCase('AUT-B2-COL-001', 'TC-COL-001 permission subset', 'member-a2',
+      'Member A2 reads the edited comment, and its row offers no Edit or Delete controls.', async page => {
+        await page.goto(`${frontend}/dashboard?${new URLSearchParams({
+          view: 'projects', organizationId: org, projectId: project, taskId: disposable.records.task,
+        })}`);
+        const discussion = page.getByRole('region', { name: 'Task discussion and activity' });
+        await visible(discussion.getByText('Disposable QA comment edited', { exact: true }));
+        assert.equal(await discussion.getByRole('button', { name: /^(edit|delete)( comment)?$/i }).count(), 0);
+      });
+    await browserCase('AUT-B2-SPR-003', 'TC-SPR-001 and TC-SPR-003 result', 'owner-a',
+      'The first disposable sprint is shown as COMPLETED and the second as PLANNED.', async page => {
+        await workspace(page, 'projects');
+        await page.getByRole('button', { name: `Open ${disposableNamespace}-functional-renamed task board` }).click();
+        const planning = page.getByRole('region', { name: 'Sprint planning' });
+        const selector = planning.getByLabel('Board view');
+        for (const [name, status] of [['first', 'COMPLETED'], ['second', 'PLANNED']]) {
+          const option = selector.locator('option').filter({ hasText: `${disposableNamespace}-${name}` });
+          await option.waitFor({ state: 'attached' });
+          const value = await option.getAttribute('value');
+          assert.ok(value);
+          assert.match(await option.textContent(), new RegExp(`[·] ${status}$`));
+          await selector.selectOption(value);
+          const summary = planning.locator('.sprint-summary');
+          await visible(summary.getByText(status, { exact: true }));
+          assert.ok((await summary.locator('h4').first().textContent()).includes(`${disposableNamespace}-${name}`));
+        }
+      });
+  }
+
 } finally {
   await browser.close();
   await writeFile(resolve(output, 'results.json'), JSON.stringify({ run, browserVersion, results }, null, 2) + '\n', { mode: 0o600 });

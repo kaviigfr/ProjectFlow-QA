@@ -1,0 +1,7 @@
+{
+  "name": "projectflow-qa-newman",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node run.mjs"},
+  "devDependencies": {"newman": "6.2.1"}
+}

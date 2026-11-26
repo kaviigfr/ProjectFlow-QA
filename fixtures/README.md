@@ -27,3 +27,5 @@ The approval argument is a deliberate execution gate. Obtain real approval befor
 Phase 4B stopped at the [runtime authentication gate](../reports/test-results/fixture-provisioning.md). Account confirmation still requires Mailpit. The four application invitations may use development links.
 
 Phase 4C provisioned and verified namespace `pfqa-202611270001`. Use verification mode with authorized fixture sessions when rechecking the baseline. Running apply again is unnecessary. The [Phase 4C evidence](../reports/test-results/fixture-provisioning.md#phase-4c-provisioning--fix-20261127-03) records the actual counts and separate messaging checks.
+
+Batch 2 reserves disposable namespace `pfqa-202611270002`. The approved application writes are scripted in [disposable-batch.py](disposable-batch.py). The script refuses to replay after creating a private run marker. Use `--preflight` before a proposed run and `--verify-baseline` after execution. The latter compares read-only snapshots of the original fixtures and checks actual disposable resource counts.

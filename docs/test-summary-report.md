@@ -54,3 +54,15 @@ The reported screenshot exists at `reports/screenshots/TC-AUTH-001.png` and is i
 The [isolated Playwright run](../reports/test-results/playwright-readonly.md) recorded 10 PASS, 0 FAIL and 0 BLOCKED in the final batch. Six browser checks and four authenticated GET checks covered nine distinct case mappings and exercised eight of 24 requirements (33.3%) with full or subset assertions. Admin A saw Member A1, and the row lacked Change role. Two earlier My Tasks locator failures were diagnosed as harness issues and passed after corrections. No product defect was confirmed.
 
 Human execution remains two PASS and 25 NOT RUN. Automated results are excluded from manual coverage and pass rate. Application invitation email delivery remains BLOCKED. The [accelerated execution strategy](accelerated-execution.md) classifies all 25 remaining cases and records one pending approval scope for the disposable write batch.
+
+## Accelerated Batch 2
+
+| Automated suite | PASS | FAIL | BLOCKED |
+| --- | ---: | ---: | ---: |
+| Approved disposable API stage checks | 20 | 0 | 0 |
+| Final Playwright browser and GET regression | 15 | 0 | 0 |
+| Final Newman requests | 14 | 0 | 0 |
+
+Newman passed 27 assertions. The first Batch 2 browser run had three locator or timing failures. All passed after locator corrections on the final read-only rerun. The original fixture snapshot matched before provisioning, after the disposable batch, and after regression. No confirmed product defects were recorded. See the [sanitized Batch 2 evidence](../reports/test-results/accelerated-batch-2.md) and [automated inventory](automated-test-inventory.md).
+
+Automated evidence covers 24/24 requirements, with 11 full and 13 partial mappings. Untested variants are recorded in the matrix. The remaining human judgment batch is responsive usability and keyboard navigation. Human execution remains 2 PASS and 25 NOT RUN. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md) · [Defect register](../manual-testing/bug-reports/defect-register.md)

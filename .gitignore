@@ -112,3 +112,5 @@ Thumbs.db
 !/reports/test-results/environment-verification.md
 !/reports/test-results/fixture-provisioning.md
 !/reports/test-results/playwright-readonly.md
+!/api-testing/postman/projectflow-local.postman_environment.json
+!/reports/test-results/accelerated-batch-2.md

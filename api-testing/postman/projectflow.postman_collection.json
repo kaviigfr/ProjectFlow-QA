@@ -1,0 +1,424 @@
+{
+  "info": {
+    "name": "ProjectFlow isolated API regression",
+    "description": "GET-only fixture regression with one local password grant. Values are supplied in memory by the Newman runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Anonymous identity rejection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{backend}}/api/v1/users/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Local Member A1 authentication",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishable_key}}"
+          }
+        ],
+        "url": "{{auth}}/auth/v1/token?grant_type=password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{member_email}}\", \"password\": \"{{member_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Confirmed local user and session fields\", () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.user.id).to.eql(pm.environment.get(\"member_id\"));",
+              "  pm.expect(data.user.email_confirmed_at).to.be.a(\"string\");",
+              "  pm.expect(data.access_token).to.be.a(\"string\");",
+              "  pm.environment.set(\"member_token\", data.access_token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authenticated identity",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/users/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Subject is Member A1\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"member_id\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Selected workspace membership",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Member role and tenant match\", () => { const data = pm.response.json(); pm.expect(data.id).to.eql(pm.environment.get(\"org_a\")); pm.expect(data.membershipRole).to.eql(\"MEMBER\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manager-only invitation list rejection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/invitations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "pm.test(\"Forbidden response has a public error code\", () => pm.expect(pm.response.json().code).to.eql(\"TEAM_FORBIDDEN\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other tenant organization is hidden",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_b}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Other tenant is reported unavailable\", () => pm.expect(pm.response.json().code).to.eql(\"ORGANIZATION_NOT_FOUND\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project collection shape",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/projects"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Tenant A paginated projects\", () => { const data = pm.response.json(); pm.expect(data.items).to.have.lengthOf(2); pm.expect(data.items.map(x => x.id)).to.include(pm.environment.get(\"project_a1\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project task collection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/projects/{{project_a1}}/tasks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Four project tasks\", () => { const data = pm.response.json(); pm.expect(data.items).to.have.lengthOf(4); pm.expect(data.items.map(x => x.id)).to.include(pm.environment.get(\"task_a1\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Task details and assignment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/projects/{{project_a1}}/tasks/{{task_a1}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Task identity and assignee match\", () => { const data = pm.response.json(); pm.expect(data.id).to.eql(pm.environment.get(\"task_a1\")); pm.expect(data.assigneeId).to.eql(pm.environment.get(\"member_id\")); pm.expect(data.status).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/projects/{{project_a1}}/sprints/{{sprint_a1}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Fixture sprint is active\", () => { const data = pm.response.json(); pm.expect(data.id).to.eql(pm.environment.get(\"sprint_a1\")); pm.expect(data.status).to.eql(\"ACTIVE\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Task comments page",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/projects/{{project_a1}}/tasks/{{task_a1}}/comments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Comment page shape\", () => { const data = pm.response.json(); pm.expect(data.items).to.be.an(\"array\"); pm.expect(data).to.have.property(\"nextCursor\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member direct conversation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/chats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exactly the participant direct chat\", () => { const data = pm.response.json().filter(x => x.kind === \"DIRECT\"); pm.expect(data).to.have.lengthOf(1); pm.environment.set(\"member_dm\", data[0].id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Persisted direct messages",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/chats/{{member_dm}}/messages"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Three seeded message bodies\", () => pm.expect(pm.response.json().map(x => x.body).sort()).to.eql([\"QA fixture message 001\",\"QA fixture message 002\",\"QA fixture message 003\"]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification count shape",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{member_token}}"
+          }
+        ],
+        "url": "{{backend}}/api/v1/organizations/{{org_a}}/notifications/unread-count"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Unread count is a nonnegative number\", () => pm.expect(pm.response.json().count).to.be.at.least(0));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

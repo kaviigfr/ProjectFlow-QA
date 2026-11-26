@@ -103,3 +103,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Reviewed, sanitized smoke run record
+!/reports/test-results/initial-smoke.md

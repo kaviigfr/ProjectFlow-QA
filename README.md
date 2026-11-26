@@ -16,7 +16,7 @@ An independent QA engineering portfolio for ProjectFlow. This repository holds q
 | Frontend | `http://localhost:53000` | User journeys, UI behavior, accessibility, and browser compatibility |
 | Backend | `http://127.0.0.1:58080` | API behavior, input validation, and access-control expectations |
 
-These addresses are the supplied QA configuration. Service availability, API contracts, authentication flows, storage schema, and tenancy rules still need verification before tests are designed around them.
+These addresses are the supplied QA configuration. The Phase 2 [traceability matrix](docs/requirements-traceability.md) cites the reviewed implementation, and the [smoke record](reports/test-results/initial-smoke.md) identifies the isolated runtime used for HTTP probes.
 
 ## Testing scope and methodologies
 
@@ -29,7 +29,7 @@ These addresses are the supplied QA configuration. Service availability, API con
 | Security | Verify expected authentication, permissions, and tenant isolation using approved test accounts and synthetic records |
 | Performance | Establish workload and thresholds with stakeholders before running a baseline in an approved environment |
 
-Phase 1 is repository and documentation setup. Test execution, application changes, database changes, hosted Supabase, and running service changes are outside this phase.
+Phase 2 adds source-backed requirements, manual cases, and credential-free HTTP smoke observations. Authenticated execution requires approved local accounts and fixtures.
 
 ## Technology stack
 
@@ -98,11 +98,11 @@ The environment template documents configuration names for future tooling. Each 
 
 ## Test execution
 
-Phase 1 has no runnable suites, executable manual cases, or CI jobs. Start with the [test plan](docs/test-plan.md) and [test strategy](docs/test-strategy.md). When tests are added, their directory READMEs will document prerequisites, test data, and exact commands. Link approved requirements to cases in the [traceability matrix](docs/requirements-traceability.md) and record observed outcomes in the [summary report](docs/test-summary-report.md).
+Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. The [Phase 2 summary](docs/test-summary-report.md) separates manual design coverage from automated HTTP smoke execution. Automation suites and CI jobs are planned.
 
 ## Implementation roadmap
 
 1. **Phase 1 · Foundation (implemented).** Repository layout, QA templates, local configuration example, and ignore rules.
-2. **Phase 2 · Requirements and manual smoke tests (recommended next).** Confirm authoritative requirements, core workflows, and role and tenant rules. Build the first traceability entries and run approved smoke cases against the isolated environment using synthetic data.
-3. **Phase 3 · Automation and CI (planned).** Add API and browser smoke checks and establish a repeatable CI run with controlled evidence retention.
+2. **Phase 2 · Requirements and manual QA (implemented with execution pending).** Source-backed traceability, manual suites, checklists, defect template, and initial HTTP smoke evidence are available. Browser and authenticated execution remain pending.
+3. **Phase 3 · Manual execution, automation, and CI (planned).** Approve disposable fixtures, execute the manual smoke suite, and use its findings to prioritize API and browser automation and CI reporting.
 4. **Phase 4 · Extended coverage (planned).** Add database integrity and migration checks, access-control regression checks, and a performance baseline once targets and environments are agreed.

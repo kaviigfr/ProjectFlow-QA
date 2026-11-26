@@ -54,6 +54,17 @@ for (const [alias, account] of Object.entries(credentials)) {
 for (const key of ['org-a', 'org-b', 'a1', 'a2']) {
   assert.match(journal.records[key], /^[0-9a-f-]{36}$/i, 'Invalid fixture ID.');
 }
+const coveragePath = resolve(privateRoot, 'pfqa-202611270003-batch.json');
+const coverageBatch = await readFile(coveragePath, 'utf8').then(JSON.parse).catch(error => {
+  if (error.code === 'ENOENT') return null;
+  throw error;
+});
+if (coverageBatch) {
+  assert.equal((await stat(coveragePath)).mode & 0o077, 0);
+  assert.ok(coverageBatch.namespace === 'pfqa-202611270003' && coverageBatch.complete
+    && coverageBatch.previous_preserved, 'Batch 4 coverage state is unresolved.');
+  assert.match(coverageBatch.records.organization, /^[0-9a-f-]{36}$/i);
+}
 async function probe(url, status) {
   const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(6000) });
   assert.equal(response.status, status, 'Isolated preflight HTTP status differs.');
@@ -265,6 +276,7 @@ try {
         const organizations = await get('/api/organizations');
         const expectedMemberships = [own];
         if (disposable && own === tenantA) expectedMemberships.push(disposable.records.work);
+        if (coverageBatch && own === tenantA) expectedMemberships.push(coverageBatch.records.organization);
         assert.deepEqual(organizations.items.map(x => x.id).sort(), expectedMemberships.sort());
         const projects = await get(`/api/organizations/${own}/projects`);
         const expected = own === tenantA ? ['a1', 'a2'] : ['b1'];

@@ -68,7 +68,7 @@ class SeleniumRegressionTest {
             active = driver;
             driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
             if (!alias.equals("public")) {
-                try { new BrowserPages(driver).signIn(runtime.account(alias)); }
+                try { new BrowserPages(driver).signIn(runtime.account(alias.equals("logout-member-a1") ? "member-a1" : alias)); }
                 catch (IllegalStateException failure) {
                     failedSignIns.add(alias);
                     throw failure;
@@ -151,5 +151,16 @@ class SeleniumRegressionTest {
         page.visible(By.xpath("//main//*[contains(text(),'linked workspace is unavailable')]"));
         assertTrue(active.findElements(By.cssSelector("button[aria-label='Open pfqa-202611270001-b1 task board']"))
                 .stream().noneMatch(WebElement::isDisplayed));
+    }
+
+    @Test void localSessionLogoutProtectsDashboardOnRevisit() {
+        var page = browser("logout-member-a1");
+        page.workspace("overview", a);
+        page.visible(By.cssSelector(".private-badge"));
+        page.visible(By.xpath("//button[normalize-space()='Sign out']")).click();
+        page.visible(BrowserPages.SIGN_IN);
+        page.workspace("overview", a);
+        page.visible(BrowserPages.SIGN_IN);
+        assertTrue(active.findElements(By.cssSelector(".private-badge")).stream().noneMatch(WebElement::isDisplayed));
     }
 }

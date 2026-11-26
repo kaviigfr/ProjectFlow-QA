@@ -55,7 +55,14 @@ class ApiRegressionTest {
     }
     @Test void membershipListMatchesOnlyApprovedWorkspaces() throws Exception {
         var rows = ResponseChecks.items(get("member-a1", "/api/v1/organizations", 200));
-        assertTrue(field(rows, "id").equals(Set.of(runtime.baseline("org-a"), runtime.disposable("work"))));
+        var approved = new HashSet<>(Set.of(runtime.baseline("org-a"), runtime.disposable("work")));
+        var batchFour = QaRuntime.PRIVATE.resolve("pfqa-202611270003-batch.json");
+        if (java.nio.file.Files.isRegularFile(batchFour)) {
+            var state = QaRuntime.privateJson(batchFour.getFileName().toString());
+            assertTrue(state.path("complete").asBoolean() && state.path("previous_preserved").asBoolean());
+            approved.add(ResponseChecks.uuid(state.path("records"), "organization"));
+        }
+        assertTrue(field(rows, "id").equals(approved));
         assertEquals("MEMBER", get("member-a1", a, 200).path("membershipRole").asText());
         assertEquals("ADMIN", get("admin-a", a, 200).path("membershipRole").asText());
     }
@@ -117,5 +124,28 @@ class ApiRegressionTest {
                 .findFirst().orElseThrow();
         assertTrue(assignment.path("readAt").isTextual());
         assertFalse(field(a2, "taskId").contains(id));
+    }
+
+    @Test void myTasksSearchPriorityAndSprintFiltersAgreeWithAssignedFixture() throws Exception {
+        var seed = get("member-a1", task, 200);
+        var filtered = ResponseChecks.items(get("member-a1", a + "/tasks/mine?q=pfqa-202611270001-a1-t1"
+                + "&priority=" + seed.path("priority").asText()
+                + "&sprint=" + runtime.baseline("a1-s1"), 200));
+        assertEquals(1, filtered.size());
+        var result = filtered.get(0).path("task");
+        assertTrue(runtime.baseline("a1-t1").equals(ResponseChecks.uuid(result, "id")));
+        assertTrue(runtime.baseline("a1-s1").equals(ResponseChecks.uuid(result, "sprintId")));
+        assertEquals(seed.path("priority").asText(), result.path("priority").asText());
+    }
+
+    @Test void activityProjectAndActorFiltersAgreeWithFixture() throws Exception {
+        var owner = runtime.account("owner-a").subject();
+        var projectId = runtime.baseline("a1");
+        var events = ResponseChecks.items(get("member-a1", a + "/activity?type=TASK_CREATED&projectId="
+                + projectId + "&actorId=" + owner, 200));
+        assertEquals(4, events.size());
+        assertTrue(field(events, "projectId").equals(Set.of(projectId)));
+        assertTrue(field(events, "actorId").equals(Set.of(owner)));
+        assertEquals(Set.of("TASK_CREATED"), field(events, "type"));
     }
 }

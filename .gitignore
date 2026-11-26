@@ -115,3 +115,6 @@ Thumbs.db
 !/api-testing/postman/projectflow-local.postman_environment.json
 !/reports/test-results/accelerated-batch-2.md
 !/reports/test-results/accelerated-batch-3.md
+!/reports/test-results/accelerated-batch-4.md
+!/reports/test-results/batch-4-security.md
+!/reports/test-results/batch-4-performance.md

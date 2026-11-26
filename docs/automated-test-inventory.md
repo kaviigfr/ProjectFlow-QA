@@ -20,3 +20,13 @@ The write batch is single-use and leaves records in place. Use the Playwright, N
 | PostgreSQL JDBC | [DatabaseIntegrityTest](../automation/java-qa/src/test/java/qa/DatabaseIntegrityTest.java) | Read-only migration history, counts, joins, integrity and snapshot preservation |
 
 See the [Batch 3 results](../reports/test-results/accelerated-batch-3.md), [coverage gap review](java-coverage-gaps.md), and [original application test review](application-test-review.md).
+
+## Batch 4
+
+| Suite | Entry point | Coverage |
+| --- | --- | --- |
+| Single-use coverage mutations | [Coverage batch](../fixtures/coverage-batch.py) | Admin project writes, task denial, sprint validation, nonauthor edit, mention and Owner role transitions |
+| Defensive controls | [Security suite](../security-testing/README.md) | Known isolated GET and OPTIONS checks; browser logout in Java; ZAP passive procedure |
+| Bounded local benchmarking | [JMeter plan and wrapper](../performance-testing/jmeter/README.md) | Six GET endpoints in 1-, 3-, and 5-user stages |
+
+[Batch 4 run evidence](../reports/test-results/accelerated-batch-4.md) · [Security assessment](../reports/test-results/batch-4-security.md) · [Performance report](../reports/test-results/batch-4-performance.md)

@@ -25,3 +25,5 @@ The [disposable script](../../fixtures/disposable-batch.py) performs one-time ap
 ```sh
 python3 fixtures/disposable-batch.py --verify-baseline
 ```
+
+After the approved Batch 4 coverage run, workspace-list assertions also include the exact third-namespace membership from its verified private journal. The earlier tenant project sets and cross-tenant controls are still checked independently.

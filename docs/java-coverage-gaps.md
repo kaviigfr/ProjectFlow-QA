@@ -26,3 +26,8 @@ No Batch 3 fixture writes were requested or executed. To run the remaining mutat
 4. As Member A1, post one synthetic comment mentioning Admin A and verify the recipient notification. As Admin A, attempt one nonauthor edit on that comment and verify rejection. Finally, as Owner A, promote Member A1 to ADMIN and restore MEMBER in the disposable organization only.
 
 Preserve all records. Keep deletion, hosted services, external email, resets and baseline edits outside this scope. Comment deletion remains untested under the existing preservation rule. Stop if an unexpected acceptance would exceed an approved state change.
+
+
+## Batch 4 disposition
+
+The approved scope ran once in pfqa-202611270003. Admin project writes, missing names, task authorization, all estimates and unset, unfinished-work validation, mention delivery, nonauthor edits, and role promotion/restoration were observed. See the [Batch 4 evidence](../reports/test-results/accelerated-batch-4.md). Comment deletion and a direct ADMIN role-change attempt were outside the approved write list. Human responsive usability remains pending.

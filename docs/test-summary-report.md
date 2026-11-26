@@ -79,3 +79,13 @@ Automated evidence covers 24/24 requirements, with 11 full and 13 partial mappin
 The final build passed all 36 checks. The original fixture snapshot matched in JDBC and again in an independent post-run check. Earlier HTTP preflight and Selenium locator errors cleared after tooling corrections. No product defect was confirmed. See the [Java evidence](../reports/test-results/accelerated-batch-3.md) and [original application test review](application-test-review.md).
 
 Coverage is 12 full and 12 partial requirements. No new unique requirements were counted. Human execution remains 2 PASS and 25 NOT RUN. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md) · [Coverage gaps and approval scope](java-coverage-gaps.md)
+
+## Accelerated Batch 4
+
+The approved disposable API work passed all seven stages in pfqa-202611270003. Post-run read-only snapshots matched both previous namespaces. Regression passed 39 Java checks, 15 Playwright checks, and 14 Newman requests. No confirmed product defects were recorded. [Batch 4 evidence](../reports/test-results/accelerated-batch-4.md)
+
+The standalone security suite recorded **13 PASS, 0 FAIL, 1 BLOCKED, and 1 NOT RUN**. Browser logout passed in Selenium. No vulnerability was confirmed in the tested scope. Expired-token runtime testing was blocked by the lack of a genuine expired fixture token. ZAP passive scanning was not run because ZAP was unavailable. [Security assessment](../reports/test-results/batch-4-security.md)
+
+Apache JMeter completed **165 samples with zero errors** using 1, 3 and 5 users across three bounded stages. The sustained stage observed P95 28 ms and throughput 4.65 requests/s. These are local measurements. [Performance report](../reports/test-results/batch-4-performance.md)
+
+Automated coverage is **18 full and 6 partial** across the same 24 requirements. Human results remain **2 PASS, 25 NOT RUN**. Responsive usability and keyboard assessment remain pending. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md)

@@ -29,3 +29,28 @@ Development links are approved and the manifest now contains exactly four Tenant
 ## Phase 4C fixture verification
 
 The [staged runtime review](qa-runtime-baseline.md) resolved the authentication provenance gate for the isolated QA variant. The automated [fixture run](../reports/test-results/fixture-provisioning.md#phase-4c-provisioning--fix-20261127-03) confirmed all six Mailpit account confirmations and authenticated profiles, both organizations, four development-link invite acceptances, three projects, twelve tasks, three sprints, four conversations and twelve persisted messages. Role membership, fixture runner verification, and selected chat and tenant access denials passed. Application invitation email delivery remains BLOCKED. All 27 human cases remain NOT RUN, and executed manual coverage remains 0/24. No product defects were confirmed by the fixture run.
+
+## Phase 5 manual execution baseline
+
+On 2026-11-27 at 01:05:18 +05:30 (Asia/Colombo), credential-free GETs to the isolated sign-in, backend health, Auth public keys, and Mailpit readiness endpoints returned HTTP 200. Read-only PostgreSQL checks verified successful Flyway migrations V1–V10 and the existing `pfqa-202611270001` namespace with six confirmed Auth/profile mappings, both tenants and their expected role counts, four accepted invitations, three projects, twelve tasks, three sprints, four conversations, and twelve messages. Verification created no sessions or fixture records.
+
+### Human execution to date
+
+| Designed | Executed | PASS | FAIL | BLOCKED | NOT RUN | Pass rate |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 27 | 2 | 2 | 0 | 0 | 25 | 100% (2/2) |
+
+Case execution coverage is 2/27 (7.4%). One of 24 requirements has at least one executed manual case (4.2%). Both mapped manual cases for REQ-AUTH-001 have passed.
+
+[TC-AUTH-001](../manual-testing/test-cases/auth.md#tc-auth-001--inspect-the-public-sign-in-page) passed on the isolated signed-out sign-in page. The tester reported that the expected heading, both blank fields, and sign-in action were visible, with no visible errors and no defects. No credentials were submitted. Credential validation and authentication remain untested by this case.
+
+The reported screenshot exists at `reports/screenshots/TC-AUTH-001.png` and is ignored by Git. Its filesystem modification timestamp is 2026-11-27 01:08:43 +05:30. Tester execution timestamp and browser version are unconfirmed. The result was recorded on 2026-11-27 at 01:14:18 +05:30 (Asia/Colombo). Application invitation email delivery remains BLOCKED.
+
+
+[TC-AUTH-003](../manual-testing/test-cases/auth.md#tc-auth-003--reject-an-incorrect-password-and-allow-valid-sign-in) passed both tester-operated scenarios as Owner A. The incorrect password was rejected and the sign-in fields cleared. The correct password opened Tenant A with authenticated status and the OWNER role. The tester observed two projects, four members, one accessible workspace, and no visible errors. No defects were reported. The negative and positive PNGs exist under `reports/screenshots/` and are ignored by Git. Their filesystem modification times are 2026-11-27 01:20:42 and 01:24:51 +05:30, respectively. Exact execution time and browser version are unconfirmed. The result was recorded on 2026-11-27 at 01:25:23 +05:30.
+
+## Accelerated automated execution
+
+The [isolated Playwright run](../reports/test-results/playwright-readonly.md) recorded 10 PASS, 0 FAIL and 0 BLOCKED in the final batch. Six browser checks and four authenticated GET checks covered nine distinct case mappings and exercised eight of 24 requirements (33.3%) with full or subset assertions. Admin A saw Member A1, and the row lacked Change role. Two earlier My Tasks locator failures were diagnosed as harness issues and passed after corrections. No product defect was confirmed.
+
+Human execution remains two PASS and 25 NOT RUN. Automated results are excluded from manual coverage and pass rate. Application invitation email delivery remains BLOCKED. The [accelerated execution strategy](accelerated-execution.md) classifies all 25 remaining cases and records one pending approval scope for the disposable write batch.

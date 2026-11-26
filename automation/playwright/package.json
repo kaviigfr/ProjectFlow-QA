@@ -1,0 +1,11 @@
+{
+  "name": "projectflow-qa-playwright",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node readonly.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

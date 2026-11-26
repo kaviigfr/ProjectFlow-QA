@@ -111,3 +111,4 @@ Thumbs.db
 /fixtures/.local/
 !/reports/test-results/environment-verification.md
 !/reports/test-results/fixture-provisioning.md
+!/reports/test-results/playwright-readonly.md

@@ -38,8 +38,8 @@ Phase 3 adds verified local topology, a guarded fixture runner, and a prioritize
 | Tooling | Status |
 | --- | --- |
 | Markdown, Git ignore rules, environment template | Implemented |
-| Postman and REST Assured (Java) | Planned for API testing |
-| Playwright and Selenium | Planned for browser testing |
+| Postman/Newman and REST Assured | Isolated API regression |
+| Playwright and Selenium | Isolated browser regression |
 | SQL | Planned for database validation, pending confirmation of the schema and dialect |
 | Apache JMeter | Planned for performance testing |
 | GitHub Actions | Workflow directory prepared. CI configuration is planned. |
@@ -107,7 +107,7 @@ The environment template documents configuration names for future tooling. Each 
 
 ## Test execution
 
-Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. Use the [environment preflight](docs/test-environment.md), [fixture guide](fixtures/README.md), and [manual execution guide](docs/test-execution-guide.md). The [test summary](docs/test-summary-report.md) separates human results from automated checks. The [Playwright batch](automation/playwright/README.md) runs isolated browser and authenticated GET checks. See the [accelerated execution strategy](docs/accelerated-execution.md) for pending write approvals and human testing. CI jobs are planned.
+Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. Use the [environment preflight](docs/test-environment.md), [fixture guide](fixtures/README.md), and [manual execution guide](docs/test-execution-guide.md). The [test summary](docs/test-summary-report.md) separates human results from automated checks. The [Playwright batch](automation/playwright/README.md) runs isolated browser and authenticated GET checks. See the [accelerated execution strategy](docs/accelerated-execution.md) for pending write approvals and human testing. The [Java QA module](automation/java-qa/README.md) adds Selenium, REST Assured, independent framework unit tests and PostgreSQL integrity checks. CI jobs are planned.
 
 ## Implementation roadmap
 

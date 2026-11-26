@@ -66,3 +66,16 @@ Human execution remains two PASS and 25 NOT RUN. Automated results are excluded 
 Newman passed 27 assertions. The first Batch 2 browser run had three locator or timing failures. All passed after locator corrections on the final read-only rerun. The original fixture snapshot matched before provisioning, after the disposable batch, and after regression. No confirmed product defects were recorded. See the [sanitized Batch 2 evidence](../reports/test-results/accelerated-batch-2.md) and [automated inventory](automated-test-inventory.md).
 
 Automated evidence covers 24/24 requirements, with 11 full and 13 partial mappings. Untested variants are recorded in the matrix. The remaining human judgment batch is responsive usability and keyboard navigation. Human execution remains 2 PASS and 25 NOT RUN. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md) · [Defect register](../manual-testing/bug-reports/defect-register.md)
+
+## Accelerated Batch 3
+
+| Java suite | PASS | FAIL or error | Skipped |
+| --- | ---: | ---: | ---: |
+| Selenium WebDriver | 8 | 0 | 0 |
+| REST Assured | 11 | 0 | 0 |
+| JUnit 5 and Mockito QA framework | 9 | 0 | 0 |
+| PostgreSQL JDBC integrity | 8 | 0 | 0 |
+
+The final build passed all 36 checks. The original fixture snapshot matched in JDBC and again in an independent post-run check. Earlier HTTP preflight and Selenium locator errors cleared after tooling corrections. No product defect was confirmed. See the [Java evidence](../reports/test-results/accelerated-batch-3.md) and [original application test review](application-test-review.md).
+
+Coverage is 12 full and 12 partial requirements. No new unique requirements were counted. Human execution remains 2 PASS and 25 NOT RUN. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md) · [Coverage gaps and approval scope](java-coverage-gaps.md)

@@ -4,3 +4,5 @@
 | --- | --- | --- | --- | --- | --- |
 
 No confirmed product defects have been recorded for the completed manual or automated QA runs. Initial Playwright My Tasks locator timeouts were diagnosed as automation issues. Batch 2 tooling observations are recorded with the [run evidence](../../reports/test-results/accelerated-batch-2.md).
+
+Batch 3 confirmed no product defects. Java preflight and Selenium locator issues were corrected and the final suites passed. [Batch 3 evidence](../../reports/test-results/accelerated-batch-3.md)

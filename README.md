@@ -15,8 +15,10 @@ An independent QA engineering portfolio for ProjectFlow. This repository holds q
 | --- | --- | --- |
 | Frontend | `http://localhost:53000` | User journeys, UI behavior, accessibility, and browser compatibility |
 | Backend | `http://127.0.0.1:58080` | API behavior, input validation, and access-control expectations |
+| Local Auth | `http://localhost:58000` | Isolated identity and token issuer |
+| Mailpit | `http://127.0.0.1:58025` | Isolated Auth email capture |
 
-These addresses are the supplied QA configuration. The Phase 2 [traceability matrix](docs/requirements-traceability.md) cites the reviewed implementation, and the [smoke record](reports/test-results/initial-smoke.md) identifies the isolated runtime used for HTTP probes.
+These addresses are the supplied QA configuration. The [traceability matrix](docs/requirements-traceability.md) cites the reviewed implementation. The [environment report](reports/test-results/environment-verification.md) records differences between that revision and the isolated runtime workspace.
 
 ## Testing scope and methodologies
 
@@ -29,7 +31,7 @@ These addresses are the supplied QA configuration. The Phase 2 [traceability mat
 | Security | Verify expected authentication, permissions, and tenant isolation using approved test accounts and synthetic records |
 | Performance | Establish workload and thresholds with stakeholders before running a baseline in an approved environment |
 
-Phase 2 adds source-backed requirements, manual cases, and credential-free HTTP smoke observations. Authenticated execution requires approved local accounts and fixtures.
+Phase 3 adds verified local topology, a guarded fixture runner, and a prioritized functional test guide. Authenticated execution and persistent fixture setup require explicit approval.
 
 ## Technology stack
 
@@ -53,7 +55,14 @@ ProjectFlow-QA/
 │   ├── test-plan.md
 │   ├── test-strategy.md
 │   ├── requirements-traceability.md
-│   └── test-summary-report.md
+│   ├── test-summary-report.md
+│   ├── test-environment.md
+│   ├── test-data-management.md
+│   └── test-execution-guide.md
+├── fixtures/
+│   ├── README.md
+│   ├── manifest.json
+│   └── provision.py
 ├── manual-testing/
 │   ├── test-cases/
 │   ├── test-scenarios/
@@ -91,18 +100,18 @@ ProjectFlow-QA/
    test -e .env || cp .env.example .env
    ```
 
-2. Keep the supplied frontend and backend URLs for isolated QA work. Existing service startup and lifecycle are managed outside this repository.
+2. Keep the supplied frontend, backend, Auth, and Mailpit URLs for isolated QA work. Existing service startup and lifecycle are managed outside this repository.
 3. Leave credential fields blank until a test requires an approved, least-privilege QA identity. Keep local secrets in ignored files and CI secrets in the CI secret store when workflows are introduced.
 
 The environment template documents configuration names for future tooling. Each runner will need to load its configuration explicitly.
 
 ## Test execution
 
-Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. The [Phase 2 summary](docs/test-summary-report.md) separates manual design coverage from automated HTTP smoke execution. Automation suites and CI jobs are planned.
+Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. Use the [environment preflight](docs/test-environment.md), [fixture guide](fixtures/README.md), and [manual execution guide](docs/test-execution-guide.md). The [test summary](docs/test-summary-report.md) separates manual coverage from automated HTTP probes. Automation suites and CI jobs are planned.
 
 ## Implementation roadmap
 
 1. **Phase 1 · Foundation (implemented).** Repository layout, QA templates, local configuration example, and ignore rules.
 2. **Phase 2 · Requirements and manual QA (implemented with execution pending).** Source-backed traceability, manual suites, checklists, defect template, and initial HTTP smoke evidence are available. Browser and authenticated execution remain pending.
-3. **Phase 3 · Manual execution, automation, and CI (planned).** Approve disposable fixtures, execute the manual smoke suite, and use its findings to prioritize API and browser automation and CI reporting.
-4. **Phase 4 · Extended coverage (planned).** Add database integrity and migration checks, access-control regression checks, and a performance baseline once targets and environments are agreed.
+3. **Phase 3 · Environment and functional readiness (implemented).** Verify the isolated service topology, prepare guarded fixture tooling, and expand the manual suite. Fixture provisioning and human execution await approval.
+4. **Phase 4 · Functional execution and automation (planned).** Provision approved fixtures, run manual smoke and regression, and prioritize API and browser automation and CI reporting. Extend coverage after environments and targets are agreed.

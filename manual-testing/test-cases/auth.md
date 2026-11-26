@@ -48,3 +48,28 @@ See the [traceability matrix](../../docs/requirements-traceability.md) for sourc
 1. Provision the profile using the first name.
 2. Repeat provisioning using the second name.
 3. Read the profile using the same identity.
+
+## TC-AUTH-003 · Reject an incorrect password and allow valid sign-in
+
+| Field | Value |
+| --- | --- |
+| Test case ID | TC-AUTH-003 |
+| Requirement ID | REQ-AUTH-001 |
+| Module | Authentication and profiles |
+| Objective | Check both outcomes using the same approved local account |
+| Preconditions | Confirmed fixture account and signed-out browser. Explicit approval for sign-in and session creation. |
+| Test data | Owner A alias, one incorrect password, and the approved password held privately |
+| Priority | P1 |
+| Test type | Positive and negative / manual browser |
+| Expected result | The incorrect password produces an error and leaves the session signed out. The valid password opens the authenticated workspace. |
+| Actual result | — |
+| Execution status | NOT RUN |
+| Evidence reference | — |
+| Defect ID | — |
+
+### Execution steps
+
+1. Open the isolated sign-in page.
+2. Submit the fixture address with one incorrect password.
+3. Check the rendered error and current location.
+4. Submit the approved password.

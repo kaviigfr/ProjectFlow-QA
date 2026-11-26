@@ -106,3 +106,7 @@ Thumbs.db
 
 # Reviewed, sanitized smoke run record
 !/reports/test-results/initial-smoke.md
+
+# Private fixture journal and local tooling
+/fixtures/.local/
+!/reports/test-results/environment-verification.md

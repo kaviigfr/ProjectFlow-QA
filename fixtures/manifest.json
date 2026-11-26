@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "namespacePattern": "pfqa-<12 lowercase hex characters>",
+  "identityAddressPattern": "<namespace>-<identity>@example.test",
+  "organizations": [
+    {
+      "key": "a",
+      "identities": [
+        {
+          "key": "owner-a",
+          "role": "OWNER"
+        },
+        {
+          "key": "admin-a",
+          "role": "ADMIN"
+        },
+        {
+          "key": "member-a1",
+          "role": "MEMBER"
+        },
+        {
+          "key": "member-a2",
+          "role": "MEMBER"
+        }
+      ],
+      "projects": [
+        {
+          "key": "a1",
+          "tasks": [
+            {
+              "key": "a1-t1",
+              "status": "BACKLOG",
+              "priority": "LOW",
+              "assignee": "member-a1",
+              "sprint": "a1-s1",
+              "storyPoints": 3
+            },
+            {
+              "key": "a1-t2",
+              "status": "TODO",
+              "priority": "MEDIUM",
+              "assignee": "member-a2",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "a1-t3",
+              "status": "IN_PROGRESS",
+              "priority": "HIGH",
+              "assignee": "admin-a",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "a1-t4",
+              "status": "IN_REVIEW",
+              "priority": "URGENT",
+              "assignee": null,
+              "sprint": null,
+              "storyPoints": null
+            }
+          ],
+          "sprints": [
+            {
+              "key": "a1-s1",
+              "status": "ACTIVE",
+              "startDate": "2026-11-23",
+              "endDate": "2026-12-04"
+            }
+          ]
+        },
+        {
+          "key": "a2",
+          "tasks": [
+            {
+              "key": "a2-t1",
+              "status": "TODO",
+              "priority": "LOW",
+              "assignee": "member-a1",
+              "sprint": "a2-s1",
+              "storyPoints": 3
+            },
+            {
+              "key": "a2-t2",
+              "status": "IN_PROGRESS",
+              "priority": "MEDIUM",
+              "assignee": "member-a2",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "a2-t3",
+              "status": "IN_REVIEW",
+              "priority": "HIGH",
+              "assignee": "admin-a",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "a2-t4",
+              "status": "DONE",
+              "priority": "URGENT",
+              "assignee": null,
+              "sprint": null,
+              "storyPoints": null
+            }
+          ],
+          "sprints": [
+            {
+              "key": "a2-s1",
+              "status": "PLANNED",
+              "startDate": "2026-11-23",
+              "endDate": "2026-12-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "b",
+      "identities": [
+        {
+          "key": "owner-b",
+          "role": "OWNER"
+        },
+        {
+          "key": "member-b",
+          "role": "MEMBER"
+        }
+      ],
+      "projects": [
+        {
+          "key": "b1",
+          "tasks": [
+            {
+              "key": "b1-t1",
+              "status": "DONE",
+              "priority": "LOW",
+              "assignee": "member-b",
+              "sprint": "b1-s1",
+              "storyPoints": 3
+            },
+            {
+              "key": "b1-t2",
+              "status": "TODO",
+              "priority": "MEDIUM",
+              "assignee": "member-b",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "b1-t3",
+              "status": "IN_PROGRESS",
+              "priority": "HIGH",
+              "assignee": "owner-b",
+              "sprint": null,
+              "storyPoints": null
+            },
+            {
+              "key": "b1-t4",
+              "status": "IN_REVIEW",
+              "priority": "URGENT",
+              "assignee": null,
+              "sprint": null,
+              "storyPoints": null
+            }
+          ],
+          "sprints": [
+            {
+              "key": "b1-s1",
+              "status": "COMPLETED",
+              "startDate": "2026-11-23",
+              "endDate": "2026-12-04"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "messaging": [
+    {
+      "organization": "a",
+      "key": "dm-a1-a2",
+      "kind": "DIRECT",
+      "participants": [
+        "member-a1",
+        "member-a2"
+      ],
+      "expected": "Admin A has no access to the DM through their normal conversation view."
+    },
+    {
+      "organization": "a",
+      "key": "public-a",
+      "kind": "PUBLIC",
+      "participants": [
+        "owner-a",
+        "member-a1"
+      ],
+      "expected": "Member A2 can discover and join using the channel browser."
+    },
+    {
+      "organization": "a",
+      "key": "private-a",
+      "kind": "PRIVATE",
+      "participants": [
+        "owner-a",
+        "admin-a"
+      ],
+      "expected": "Member A1 cannot discover the channel."
+    },
+    {
+      "organization": "b",
+      "key": "public-b",
+      "kind": "PUBLIC",
+      "participants": [
+        "owner-b",
+        "member-b"
+      ],
+      "expected": "Tenant A sessions never list this channel."
+    }
+  ]
+}

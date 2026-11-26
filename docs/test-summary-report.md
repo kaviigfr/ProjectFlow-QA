@@ -1,33 +1,19 @@
-# ProjectFlow Phase 2 test summary
+# ProjectFlow QA test summary
 
-| Field | Value |
-| --- | --- |
-| Run ID | SMK-20261127-01 |
-| Execution timestamp | 2026-11-27 00:31:17 +05:30 (Asia/Colombo) |
-| Environment | Verified local isolated frontend 53000 and backend 58080 |
-| Source reviewed | ProjectFlow `00a7c8c5fdad1f68b2c547f95aeee9eddd143d12` |
-| Runtime build | Isolated deployment manifest matched to listeners. Exact source revision unverified. |
-| Release decision | Pending manual execution and review |
+## Coverage and execution
 
-## Requirements and test design
+The [traceability matrix](requirements-traceability.md) catalogs 24 source-backed requirements in 15 modules. The [manual suite](../manual-testing/test-cases/README.md) contains 27 cases, including five Phase 3 additions. Design coverage is 24/24 requirements and executed manual coverage is 0/24.
 
-The [traceability matrix](requirements-traceability.md) contains 22 source-confirmed requirements across 15 modules. All 22 have a mapped [manual case](../manual-testing/test-cases/README.md), giving 22/22 design coverage for the identified scope. This denominator covers the cataloged requirements.
-
-## Actual execution
-
-| Workstream | Designed or scheduled | Executed | PASS | FAIL | BLOCKED | NOT RUN |
+| Workstream | Checks | Attempted | PASS | FAIL | BLOCKED | NOT RUN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Manual suite | 22 | 0 | 0 | 0 | 0 | 22 |
-| Automated HTTP smoke probes | 4 | 4 | 4 | 0 | 0 | 0 |
+| Manual functional suite | 27 | 0 | 0 | 0 | 0 | 27 |
+| Phase 3 automated environment probes | 8 | 8 | 6 | 0 | 2 | 0 |
+| Phase 2 automated HTTP smoke probes | 4 | 4 | 4 | 0 | 0 | 0 |
 
-The [sanitized run record](../reports/test-results/initial-smoke.md) records observations for routing, sign-in HTTP availability, backend health, and anonymous API protection. No mapped manual case reached execution, so executed manual requirement coverage is 0/22. A setup blocker applies to the authenticated smoke workstream. No per-case run was started, so those cases remain NOT RUN.
+Phase 3 probes began November 27, 2026 at 00:36:59 +05:30. The two blocked observations returned HTTP 401 on unauthenticated readiness or health paths. The backend public health endpoint reported UP, Auth published an ES256 public key, and Mailpit reported ready. No product defects were confirmed. See the [Phase 3 environment evidence](../reports/test-results/environment-verification.md) and [Phase 2 smoke evidence](../reports/test-results/initial-smoke.md).
 
-## Defects and limitations
+## Limitations and next gate
 
-No product defects were observed in the four automated checks. Frontend rendering, authenticated behavior, write flows, fixture-based permissions, and tenant boundaries remain unverified in this run. The source review used committed files, including existing tests as behavioral references. Existing test suites were not run, and previous logs were excluded from the results.
+The isolated runtime source copy differs from the reviewed revision. Exact compiled provenance and functional Auth/email delivery still need confirmation. No human executed the manual cases, and Phase 3 performed no fixture writes or service changes. The fixture plan ran offline. A mocked API simulation exercised the membership gate, initial provisioning, repeat apply without duplicate writes, and read-only verification. Authenticated application integration remains untested.
 
-Authenticated checks require confirmed local-only identity and data services, approved synthetic accounts at the required roles, two segregated fixture tenants, and approval for any persistent writes. Invitation cases also require an approved local delivery sink. Record the runtime build provenance before using this suite as release evidence.
-
-## Recommended next phase
-
-Prepare approved disposable fixtures and complete the manual smoke run. Use its observations to prioritize API and browser smoke automation and CI reporting.
+Obtain approval for the precise namespace and local write scope in the [fixture management plan](test-data-management.md). Then provision and verify the baseline and follow the [prioritized manual execution guide](test-execution-guide.md). Release sign-off remains pending human execution and review.

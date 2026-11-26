@@ -110,3 +110,4 @@ Thumbs.db
 # Private fixture journal and local tooling
 /fixtures/.local/
 !/reports/test-results/environment-verification.md
+!/reports/test-results/fixture-provisioning.md

@@ -10,8 +10,8 @@ See the [traceability matrix](../../docs/requirements-traceability.md) for sourc
 | Requirement ID | REQ-DM-001 |
 | Module | Direct messaging |
 | Objective | Send a DM and check participant visibility |
-| Preconditions | Two approved participants and a separate ADMIN in a disposable tenant |
-| Test data | Synthetic plain-text message |
+| Preconditions | Owner A and Member A1 share the approved target DM. Admin A belongs to the separate DM with Member A2. |
+| Test data | A separately approved plain-text test message, distinct from the twelve baseline fixture messages |
 | Priority | P1 |
 | Test type | Positive and permission / manual UI |
 | Expected result | Participants see the message. The nonparticipant ADMIN's conversation list omits that direct conversation. |
@@ -22,6 +22,6 @@ See the [traceability matrix](../../docs/requirements-traceability.md) for sourc
 
 ### Execution steps
 
-1. Open a direct conversation and send the fixture message.
-2. Open it as the recipient.
-3. Inspect the ADMIN's own conversation list.
+1. As Owner A, open the existing DM with Member A1 and send the approved test message.
+2. Open the same DM as Member A1 and verify the message.
+3. As Admin A, inspect the conversation list and confirm the target DM is absent. The separate DM with Member A2 may be present.

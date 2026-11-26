@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "namespacePattern": "pfqa-<12 lowercase hex characters>",
   "identityAddressPattern": "<namespace>-<identity>@example.test",
   "organizations": [
@@ -180,43 +180,107 @@
   "messaging": [
     {
       "organization": "a",
-      "key": "dm-a1-a2",
+      "key": "dm-owner-a-member-a1",
       "kind": "DIRECT",
+      "expectedVisibility": "PARTICIPANTS",
+      "creator": "owner-a",
       "participants": [
-        "member-a1",
+        "owner-a",
+        "member-a1"
+      ],
+      "expected": "Only Owner A and Member A1 can list or read this DM.",
+      "messages": [
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 001"
+        },
+        {
+          "sender": "member-a1",
+          "body": "QA fixture message 002"
+        },
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 003"
+        }
+      ]
+    },
+    {
+      "organization": "a",
+      "key": "dm-admin-a-member-a2",
+      "kind": "DIRECT",
+      "expectedVisibility": "PARTICIPANTS",
+      "creator": "admin-a",
+      "participants": [
+        "admin-a",
         "member-a2"
       ],
-      "expected": "Admin A has no access to the DM through their normal conversation view."
+      "expected": "Only Admin A and Member A2 can list or read this DM.",
+      "messages": [
+        {
+          "sender": "admin-a",
+          "body": "QA fixture message 004"
+        },
+        {
+          "sender": "member-a2",
+          "body": "QA fixture message 005"
+        },
+        {
+          "sender": "admin-a",
+          "body": "QA fixture message 006"
+        }
+      ]
     },
     {
       "organization": "a",
       "key": "public-a",
       "kind": "PUBLIC",
+      "expectedVisibility": "TENANT_DISCOVERABLE",
+      "creator": "owner-a",
       "participants": [
         "owner-a",
         "member-a1"
       ],
-      "expected": "Member A2 can discover and join using the channel browser."
+      "expected": "Tenant A members can discover and join. The baseline includes Owner A and Member A1 only. Tenant B cannot discover it.",
+      "messages": [
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 007"
+        },
+        {
+          "sender": "member-a1",
+          "body": "QA fixture message 008"
+        },
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 009"
+        }
+      ]
     },
     {
       "organization": "a",
       "key": "private-a",
       "kind": "PRIVATE",
+      "expectedVisibility": "PARTICIPANTS",
+      "creator": "owner-a",
       "participants": [
         "owner-a",
         "admin-a"
       ],
-      "expected": "Member A1 cannot discover the channel."
-    },
-    {
-      "organization": "b",
-      "key": "public-b",
-      "kind": "PUBLIC",
-      "participants": [
-        "owner-b",
-        "member-b"
-      ],
-      "expected": "Tenant A sessions never list this channel."
+      "expected": "Only Owner A and Admin A can list or read it. Other Tenant A members and Tenant B cannot discover it.",
+      "messages": [
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 010"
+        },
+        {
+          "sender": "admin-a",
+          "body": "QA fixture message 011"
+        },
+        {
+          "sender": "owner-a",
+          "body": "QA fixture message 012"
+        }
+      ]
     }
   ]
 }

@@ -43,3 +43,11 @@ Requirements are confirmed by a read-only review of the original ProjectFlow Git
 - Recovery work visible only in the original working tree is excluded from confirmed requirements. Editable profiles, project-specific membership roles, sprint cancellation, and external notification delivery are outside the verified contract for this suite.
 - Device/browser support targets, production mail delivery, and release exit thresholds require stakeholder confirmation. Viewport sizes in the suite are representative design samples.
 - Fixture availability is pending. Design coverage measures the requirements listed here with a mapped case. Source tests were reviewed as evidence and their outcomes are excluded from this QA run.
+
+## Phase 4B execution boundary
+
+The [fixture manifest](../fixtures/manifest.json) specifies both private DMs, the public and private Tenant A channels, and twelve synthetic messages. Conversation and membership support is source-reviewed. Runtime fixture checks and all 27 manual cases remain NOT RUN. The served sign-in behavior differs from the reviewed authentication surface, so Phase 4B stopped at preflight. Development links are authorized for the four application invitations. This authorization leaves the application invitation email delivery check blocked by runtime configuration. [Phase 4B preflight](../reports/test-results/fixture-provisioning.md)
+
+## Phase 4C staged baseline verification
+
+The [staged runtime review](qa-runtime-baseline.md) records the recovery display difference relevant to REQ-AUTH-001 and staged regression-test differences relevant to REQ-MYT-001, REQ-ACT-001, and REQ-SEC-001. The [fixture run](../reports/test-results/fixture-provisioning.md#phase-4c-provisioning--fix-20261127-03) verified local Auth and profiles, memberships and development invitation acceptance, project/task/sprint baseline data, chat membership and visibility, and selected cross-tenant denials with automated API checks. The matrix execution column tracks manual cases only and remains NOT RUN. Application invitation email delivery remains BLOCKED.

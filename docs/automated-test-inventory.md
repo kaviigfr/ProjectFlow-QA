@@ -30,3 +30,10 @@ See the [Batch 3 results](../reports/test-results/accelerated-batch-3.md), [cove
 | Bounded local benchmarking | [JMeter plan and wrapper](../performance-testing/jmeter/README.md) | Six GET endpoints in 1-, 3-, and 5-user stages |
 
 [Batch 4 run evidence](../reports/test-results/accelerated-batch-4.md) · [Security assessment](../reports/test-results/batch-4-security.md) · [Performance report](../reports/test-results/batch-4-performance.md)
+
+## Batch 5
+
+- [Repository and history scanner](../scripts/repo-checks.py) and [database-free workflow](../.github/workflows/ci.yml) validate without app credentials.
+- [Consolidator](../scripts/consolidate.py) renders selected local artifacts and CI unit counters into sanitized HTML and Markdown.
+- The [REST Assured suite](../automation/java-qa/src/test/java/qa/ApiRegressionTest.java) added three scoped read-only cases, bringing its current count to 16 PASS.
+- [Offline ZAP](../security-testing/zap/README.md) passively reviewed five captured anonymous responses with container networking disabled. [Batch 5 evidence](../reports/test-results/accelerated-batch-5.md)

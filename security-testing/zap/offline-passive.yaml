@@ -1,0 +1,36 @@
+env:
+  contexts:
+    - name: ProjectFlow captured anonymous traffic
+      urls:
+        - http://localhost:53000
+        - http://127.0.0.1:58080
+        - http://localhost:58000
+      includePaths:
+        - 'http://localhost:53000/(login)?'
+        - 'http://127\.0\.0\.1:58080/(actuator/health|api/v1/users/me)'
+        - 'http://localhost:58000/auth/v1/\.well-known/jwks\.json'
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+      maxAlertsPerRule: 5
+  - type: import
+    parameters:
+      type: har
+      fileName: /tmp/qa.har
+      sendRequests: false
+      maxMessages: 5
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 1
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /tmp
+      reportFile: qa-zap
+      reportTitle: ProjectFlow offline anonymous passive observations
+      displayReport: false

@@ -1,0 +1,57 @@
+name: Gated isolated QA integration
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type verified-local-projectflow to acknowledge the isolated workspace requirement
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-regression:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      inputs.confirmation == 'verified-local-projectflow' &&
+      vars.PROJECTFLOW_ISOLATED_ENABLED == 'true'
+    runs-on: [self-hosted, macOS, projectflow-isolated]
+    environment: projectflow-isolated
+    timeout-minutes: 20
+    env:
+      QA_WORKSPACE: ${{ vars.PROJECTFLOW_QA_WORKSPACE }}
+      QA_CHROME_BINARY: ${{ vars.PROJECTFLOW_CHROME_BINARY }}
+      QA_CHROMEDRIVER: ${{ vars.PROJECTFLOW_CHROMEDRIVER }}
+    steps:
+      - name: Verify the configured checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$QA_WORKSPACE" && test -d "$QA_WORKSPACE/.git"
+          cd "$QA_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test -d fixtures/.local
+          test -x "$QA_CHROME_BINARY" && test -x "$QA_CHROMEDRIVER"
+      - name: Run read-only integration suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$QA_WORKSPACE"
+          umask 077
+          mkdir -p fixtures/.local/ci
+          evidence="$(mktemp -d fixtures/.local/ci/run.XXXXXXXX)"
+          mvn -B -f automation/java-qa/pom.xml test >"$evidence/java.log" 2>&1 ||
+            { echo "Java integration failed. Inspect private local logs."; exit 1; }
+          npm --prefix automation/playwright test >"$evidence/playwright.log" 2>&1 ||
+            { echo "Playwright integration failed. Inspect private local logs."; exit 1; }
+          npm --prefix api-testing/postman test >"$evidence/newman.log" 2>&1 ||
+            { echo "Newman integration failed. Inspect private local logs."; exit 1; }
+          echo "Read-only integration commands completed."
+      - name: Verify scoped fixture preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$QA_WORKSPACE"
+          PYTHONDONTWRITEBYTECODE=1 python3 fixtures/coverage-batch.py --verify-previous

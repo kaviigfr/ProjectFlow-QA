@@ -118,3 +118,6 @@ Thumbs.db
 !/reports/test-results/accelerated-batch-4.md
 !/reports/test-results/batch-4-security.md
 !/reports/test-results/batch-4-performance.md
+/ci-reports/
+!/reports/test-results/accelerated-batch-5.md
+!/reports/test-results/batch-5-zap.md

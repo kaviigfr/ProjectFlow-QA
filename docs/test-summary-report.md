@@ -89,3 +89,11 @@ The standalone security suite recorded **13 PASS, 0 FAIL, 1 BLOCKED, and 1 NOT R
 Apache JMeter completed **165 samples with zero errors** using 1, 3 and 5 users across three bounded stages. The sustained stage observed P95 28 ms and throughput 4.65 requests/s. These are local measurements. [Performance report](../reports/test-results/batch-4-performance.md)
 
 Automated coverage is **18 full and 6 partial** across the same 24 requirements. Human results remain **2 PASS, 25 NOT RUN**. Responsive usability and keyboard assessment remain pending. Application invitation email delivery remains BLOCKED. [Traceability](requirements-traceability.md)
+
+## Accelerated Batch 5
+
+Local Actionlint validation passed both workflows. All database-free CI equivalent checks completed, including nine QA framework unit tests and report generation. No GitHub-hosted workflow run has been verified. REST Assured passed all 16 tests, including three new coverage checks, and the previous fixture snapshots matched. [Batch 5 evidence](../reports/test-results/accelerated-batch-5.md)
+
+The network-disabled ZAP 2.17.0 container completed offline analysis of five anonymous responses. Five passive alert types were reviewed as observations or candidate findings. No new vulnerability was confirmed. Genuine expired-token verification and application invitation email delivery remain BLOCKED. Performance evidence remains the prior bounded JMeter run. [ZAP assessment](../reports/test-results/batch-5-zap.md) · [Consolidated report](../reports/consolidated/summary.md)
+
+Coverage is 19 full and five partial across the same 24 requirements. Human results remain 2 PASS and 25 NOT RUN. [Focused human batch](test-execution-guide.md#remaining-human-usability-batch)

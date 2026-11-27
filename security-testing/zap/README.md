@@ -1,7 +1,13 @@
-# ZAP passive-only procedure
+# ZAP offline passive analysis
 
-Batch 4 had no installed ZAP executable, desktop app or local image. Passive scanning is **NOT RUN** and there are no scanner alerts to triage.
+The official ZAP 2.17.0 ARM64 container imported five anonymous responses from explicitly approved local frontend, backend and Auth public-key URLs. The host capture used GET with redirects and proxies disabled. The container started with `--network none`, no published ports, no mounts, dropped capabilities, and a bounded time and resource budget. The import job uses `sendRequests: false` and the plan has no crawling or active scan jobs. [Official ZAP Docker documentation](https://www.zaproxy.org/docs/docker/) · [Offline HAR import job](https://www.zaproxy.org/docs/desktop/addons/import-export/automation/)
 
-When a local ZAP installation is available, create an empty local-only context restricted to explicitly reviewed URLs on the isolated frontend `http://localhost:53000` and backend `http://127.0.0.1:58080`. Include the local Auth public key endpoint only if it is part of the review. Keep the proxy bound to loopback. Enable **Only scan messages in scope**, use Safe mode, and disable external callbacks, update checks and out-of-scope connection paths for the session. Disable crawlers, active scanning and unsolicited requests. Supply only explicit local GET and OPTIONS traffic and follow no redirects. [ZAP passive scanner options](https://www.zaproxy.org/docs/desktop/ui/dialogs/options/pscanner/)
+With the official image available locally, run from the repository root:
 
-Store the session and raw alerts privately. Record alert name, route family, risk and confidence without tokens, cookies, identifiers or bodies. Treat every alert as unverified until reviewed against the local runtime configuration and reproduced safely. Document confirmed issues, informational observations and false positives separately.
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 security-testing/zap/offline-passive.py
+```
+
+The runner selects the official cached image by digest, checks isolation before starting the disposable scanner container, and copies only the anonymous capture and plan into it. It retains raw HAR, logs and scanner output in private ignored storage. The scanner never contacts the application directly.
+
+The run produced five alert types. Review them against the observed route and controls before classifying any as a vulnerability. [Sanitized assessment](../../reports/test-results/batch-5-zap.md)

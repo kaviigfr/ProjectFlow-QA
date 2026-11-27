@@ -1,117 +1,77 @@
 # ProjectFlow QA
 
-An independent QA engineering portfolio for ProjectFlow. This repository holds quality planning, test design, and the scaffolding for future test suites and evidence. The application and its runtime are managed separately.
+![Java target 21](https://img.shields.io/badge/Java-target%2021-8d493a)
+![Playwright](https://img.shields.io/badge/Browser-Playwright%20%2B%20Selenium-287c63)
+![Maven](https://img.shields.io/badge/Build-Maven-294c78)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-31648a)
 
-## QA objectives
+Independent QA engineering portfolio for ProjectFlow, an organization-scoped project and task workspace. The repository contains test designs, automation, controlled synthetic fixtures and sanitized run evidence. The application and its deployment are managed separately.
 
-- Trace critical user workflows and business rules from approved requirements to tests and evidence.
-- Make test execution repeatable with documented environments, data, and expected outcomes.
-- Surface regressions and release risks with reproducible evidence and clear defect reports.
-- Protect test credentials, tenant data, and sensitive artifacts throughout the QA lifecycle.
+## System under test
 
-## Application architecture
-
-| Component | Isolated local address | QA focus |
+| Component | Isolated endpoint | QA focus |
 | --- | --- | --- |
-| Frontend | `http://localhost:53000` | User journeys, UI behavior, accessibility, and browser compatibility |
-| Backend | `http://127.0.0.1:58080` | API behavior, input validation, and access-control expectations |
-| Local Auth | `http://localhost:58000` | Isolated identity and token issuer |
-| Mailpit | `http://127.0.0.1:58025` | Isolated Auth email capture |
+| Next.js frontend | `http://localhost:53000` | Browser workflows, permissions, responsive behavior |
+| Spring Boot API | `http://127.0.0.1:58080` | Contracts, validation, authorization and tenant scope |
+| Local Auth and Mailpit | Ports `58000` and `58025` | Synthetic sessions and local account confirmation |
+| PostgreSQL | Loopback port `56432` | Migration history, data integrity and fixture preservation |
 
-These addresses are the supplied QA configuration. The [traceability matrix](docs/requirements-traceability.md) cites the reviewed implementation. The [environment report](reports/test-results/environment-verification.md) records differences between that revision and the isolated runtime workspace.
+The [staged runtime baseline](docs/qa-runtime-baseline.md) records inspected source differences and artifact fingerprints. Exact equivalence to a Git build is unverified.
 
-## Testing scope and methodologies
+## QA objectives and strategy
 
-| Area | Planned approach |
-| --- | --- |
-| Manual | Risk-based smoke and regression checks, exploratory charters, boundary values, and equivalence partitioning |
-| UI automation | Stable user-facing journeys with controlled fixtures, clear assertions, and isolated browser sessions |
-| API | Contract and behavior checks using documented routes and expected success and error responses |
-| Database | Read-only checks for data consistency and constraints. Migration checks require a disposable database and separate authorization. |
-| Security | Verify expected authentication, permissions, and tenant isolation using approved test accounts and synthetic records |
-| Performance | Establish workload and thresholds with stakeholders before running a baseline in an approved environment |
+Prioritize critical account, role and tenant boundaries. Trace each requirement to reproducible cases. Use deterministic fixture aliases and separate mutation namespaces. Compare baseline fingerprints after approved writes. Use manual review for usability and keyboard behavior, automated checks for repeatable application assertions, and bounded benchmarks for local performance observations. [Test strategy](docs/test-strategy.md) · [Traceability](docs/requirements-traceability.md)
 
-Phase 3 adds verified local topology, a guarded fixture runner, and a prioritized functional test guide. Authenticated execution and persistent fixture setup require explicit approval.
+## Testing architecture
 
-## Technology stack
+| Layer | Tooling | Location |
+| --- | --- | --- |
+| Human test design and execution | Requirement-linked cases, test checklists and triage | [Manual suites](manual-testing/test-cases/README.md) |
+| Browser and functional regression | Playwright and Selenium | [Playwright](automation/playwright/README.md) · [Java QA module](automation/java-qa/README.md) |
+| API | Postman/Newman and REST Assured | [Postman](api-testing/postman/README.md) · [REST Assured](api-testing/rest-assured/README.md) |
+| Framework and database | Maven, JUnit 5, Mockito and read-only JDBC | [Database integrity](database-testing/integrity-tests/README.md) |
+| Defensive checks and benchmark | Python, ZAP passive import, Apache JMeter | [Security](security-testing/README.md) · [Performance](performance-testing/jmeter/README.md) |
+| Validation and evidence | GitHub Actions, Python and sanitized HTML/Markdown | [Workflow guide](.github/workflows/README.md) · [Automated inventory](docs/automated-test-inventory.md) |
 
-| Tooling | Status |
-| --- | --- |
-| Markdown, Git ignore rules, environment template | Implemented |
-| Postman/Newman and REST Assured | Isolated API regression |
-| Playwright and Selenium | Isolated browser regression |
-| SQL | Planned for database validation, pending confirmation of the schema and dialect |
-| Apache JMeter | Planned for performance testing |
-| GitHub Actions | Workflow directory prepared. CI configuration is planned. |
+`docs/` holds plans, traceability and summaries. `fixtures/` contains reviewed manifests and guarded runners. `reports/` contains shareable summaries. Screenshots, traces, sessions and raw logs stay in ignored local storage.
 
-## Repository structure
+## Environment and execution
 
-```text
-ProjectFlow-QA/
-├── README.md
-├── .gitignore
-├── .env.example
-├── docs/
-│   ├── test-plan.md
-│   ├── test-strategy.md
-│   ├── requirements-traceability.md
-│   ├── test-summary-report.md
-│   ├── test-environment.md
-│   ├── test-data-management.md
-│   └── test-execution-guide.md
-├── fixtures/
-│   ├── README.md
-│   ├── manifest.json
-│   └── provision.py
-├── manual-testing/
-│   ├── test-cases/
-│   ├── test-scenarios/
-│   ├── bug-reports/
-│   └── checklists/
-├── api-testing/
-│   ├── postman/
-│   └── rest-assured/
-├── automation/
-│   ├── playwright/
-│   └── selenium/
-├── database-testing/
-│   ├── validation-queries/
-│   ├── integrity-tests/
-│   └── migration-tests/
-├── security-testing/
-│   ├── authentication/
-│   ├── authorization/
-│   └── tenant-isolation/
-├── performance-testing/
-│   └── jmeter/
-├── reports/
-│   ├── test-results/
-│   ├── screenshots/
-│   └── defect-reports/
-└── .github/
-    └── workflows/
+Use Java 25 and Maven for the tested toolchain. The Java module targets Java 21. Node 22 is configured in CI. Python 3.12 runs the repository checks and reports. Start with database-free commands from the repository root.
+
+```sh
+python3 scripts/repo-checks.py validate
+python3 scripts/repo-checks.py scan --history
+node scripts/validate-node.mjs playwright
+node scripts/validate-node.mjs postman
+mvn -B -f automation/java-qa/pom.xml -Dtest=FrameworkUnitTest test
 ```
 
-## Environment setup
+Live checks require the verified [isolated environment](docs/test-environment.md), existing [synthetic fixtures](fixtures/README.md), and approved local sessions. Copy `.env.example` to an ignored local file as needed. The live runners enforce the reviewed loopback endpoints and load fixture credentials privately. Select matching local Chromium and ChromeDriver paths for Selenium.
 
-1. From the repository root, create a local configuration file if one does not already exist.
+```sh
+mvn -f automation/java-qa/pom.xml test
+npm --prefix automation/playwright install
+npm --prefix automation/playwright exec -- playwright install chromium
+npm --prefix automation/playwright test
+npm --prefix api-testing/postman install
+npm --prefix api-testing/postman test
+python3 scripts/consolidate.py --local --output reports/consolidated
+```
 
-   ```sh
-   test -e .env || cp .env.example .env
-   ```
+Use the [bounded performance procedure](performance-testing/jmeter/README.md) and [security procedure](security-testing/README.md) for separate runs. Disposable write runners require explicit scope authorization and refuse replay.
 
-2. Keep the supplied frontend, backend, Auth, and Mailpit URLs for isolated QA work. Existing service startup and lifecycle are managed outside this repository.
-3. Leave credential fields blank until a test requires an approved, least-privilege QA identity. Keep local secrets in ignored files and CI secrets in the CI secret store when workflows are introduced.
+## Latest verified results
 
-The environment template documents configuration names for future tooling. Each runner will need to load its configuration explicitly.
+- **Human execution:** 2 PASS and 25 NOT RUN. Responsive usability and keyboard navigation remain the focused human batch.
+- **Automated execution:** See the [consolidated HTML report](reports/consolidated/index.html) and [Markdown summary](reports/consolidated/summary.md) for suite timestamps and results. Suites overlap, so counts are reported per framework.
+- **Performance:** JMeter completed 165 local GET samples with zero errors. The 5-user short sustained stage observed P95 **28 ms** and **4.65 requests/s**. [Workload and metrics](reports/test-results/batch-4-performance.md)
+- **Security:** Scope covers known authentication and permission controls, tenant isolation, headers, CORS, logout and passive observations. Expired-token runtime verification and application invitation email delivery remain blocked. [Security assessment](reports/test-results/batch-4-security.md) · [Offline ZAP procedure](security-testing/zap/README.md)
 
-## Test execution
+Requirement-level coverage and remaining variation are tracked in the [matrix](docs/requirements-traceability.md). The [test summary](docs/test-summary-report.md) keeps historical batches and human execution separate.
 
-Start with the [test plan](docs/test-plan.md), [test strategy](docs/test-strategy.md), and [manual suite](manual-testing/test-cases/README.md). Confirm case prerequisites before running them and record observed outcomes and sanitized evidence in the run summary. Use the [environment preflight](docs/test-environment.md), [fixture guide](fixtures/README.md), and [manual execution guide](docs/test-execution-guide.md). The [test summary](docs/test-summary-report.md) separates human results from automated checks. The [Playwright batch](automation/playwright/README.md) runs isolated browser and authenticated GET checks. See the [accelerated execution strategy](docs/accelerated-execution.md) for pending write approvals and human testing. The [Java QA module](automation/java-qa/README.md) adds Selenium, REST Assured, independent framework unit tests and PostgreSQL integrity checks. CI jobs are planned.
+## CI and publication
 
-## Implementation roadmap
+The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. A GitHub-hosted execution remains unverified. [Workflow guide](.github/workflows/README.md)
 
-1. **Phase 1 · Foundation (implemented).** Repository layout, QA templates, local configuration example, and ignore rules.
-2. **Phase 2 · Requirements and manual QA (implemented with execution pending).** Source-backed traceability, manual suites, checklists, defect template, and initial HTTP smoke evidence are available. Browser and authenticated execution remain pending.
-3. **Phase 3 · Environment and functional readiness (implemented).** Verify the isolated service topology, prepare guarded fixture tooling, and expand the manual suite. Fixture provisioning and human execution await approval.
-4. **Phase 4 · Functional execution and automation (planned).** Provision approved fixtures, run manual smoke and regression, and prioritize API and browser automation and CI reporting. Extend coverage after environments and targets are agreed.
+Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) records repository integrity, licensing and Git identity decisions that remain before publication.

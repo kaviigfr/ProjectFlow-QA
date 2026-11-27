@@ -1,0 +1,108 @@
+name: Database-free QA CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/repo-checks.py validate
+  secret-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/repo-checks.py scan --history
+  java-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: automation/java-qa/pom.xml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mvn -B -f automation/java-qa/pom.xml -Dtest=FrameworkUnitTest test
+      - name: Export sanitized unit counts
+        if: ${{ !cancelled() }}
+        run: python3 scripts/consolidate.py --unit-only --output ci-reports/unit
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: sanitized-framework-unit
+          path: ci-reports/unit/unit.json
+          if-no-files-found: error
+          retention-days: 7
+  playwright-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate-node.mjs playwright
+  postman-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate-node.mjs postman
+  test-report:
+    needs: [repository, secret-scan, java-unit, playwright-validation, postman-validation]
+    if: ${{ !cancelled() && needs.java-unit.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sanitized-framework-unit
+          path: ci-reports/unit
+      - run: python3 scripts/consolidate.py --ci-unit ci-reports/unit/unit.json --output ci-reports/public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanitized-qa-report
+          path: |
+            ci-reports/public/index.html
+            ci-reports/public/summary.md
+          if-no-files-found: error
+          retention-days: 7

@@ -148,4 +148,45 @@ class ApiRegressionTest {
         assertTrue(field(events, "actorId").equals(Set.of(owner)));
         assertEquals(Set.of("TASK_CREATED"), field(events, "type"));
     }
+
+    private static String continuation(JsonNode page) {
+        String cursor = ResponseChecks.text(page, "nextCursor");
+        assertTrue(cursor.matches("[A-Za-z0-9_-]+"), "Expected an opaque URL-safe cursor");
+        return cursor;
+    }
+
+    @Test void myTasksNameSortContinuesAcrossBothProjects() throws Exception {
+        String path = a + "/tasks/mine?sort=NAME_ASC&limit=1";
+        var first = get("member-a1", path, 200);
+        var next = get("member-a1", path + "&cursor=" + continuation(first), 200);
+        assertEquals(1, ResponseChecks.items(first).size());
+        assertEquals(1, ResponseChecks.items(next).size());
+        assertTrue(runtime.baseline("a1-t1").equals(ResponseChecks.uuid(first.path("items").get(0).path("task"), "id")));
+        assertTrue(runtime.baseline("a2-t1").equals(ResponseChecks.uuid(next.path("items").get(0).path("task"), "id")));
+        assertTrue(next.path("nextCursor").isNull());
+    }
+
+    @Test void activityProjectCursorRetainsFiltersAndReturnsDistinctEvents() throws Exception {
+        String path = a + "/activity?type=TASK_CREATED&limit=2&projectId=" + runtime.baseline("a1")
+                + "&actorId=" + runtime.account("owner-a").subject();
+        var first = get("member-a1", path, 200);
+        var next = get("member-a1", path + "&cursor=" + continuation(first), 200);
+        var firstPage = ResponseChecks.items(first);
+        var nextPage = ResponseChecks.items(next);
+        assertEquals(2, firstPage.size());
+        assertEquals(2, nextPage.size());
+        assertTrue(Collections.disjoint(field(firstPage, "id"), field(nextPage, "id")));
+        for (var page : List.of(firstPage, nextPage)) {
+            assertTrue(field(page, "projectId").equals(Set.of(runtime.baseline("a1"))));
+            assertTrue(field(page, "actorId").equals(Set.of(runtime.account("owner-a").subject())));
+            assertEquals(Set.of("TASK_CREATED"), field(page, "type"));
+        }
+        assertTrue(next.path("nextCursor").isNull());
+    }
+
+    @Test void otherTenantCannotReadBaselineCommentsActivityOrNotifications() throws Exception {
+        for (String path : List.of(task + "/comments", a + "/activity", a + "/notifications")) {
+            get("member-b", path, 404);
+        }
+    }
 }

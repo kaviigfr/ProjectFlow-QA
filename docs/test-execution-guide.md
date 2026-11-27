@@ -435,3 +435,9 @@ Run in the order below to preserve the baseline for initial observations. For ad
 **Expected** The assignment entry is visible to the recipient. Its read state persists and the unread count decreases by one when no other notifications arrive.
 
 **Evidence** Unread count and persisted read state.
+
+## Remaining human usability batch
+
+**TC-UI-001 / REQ-UI-001** uses Member A1 in Tenant A. Obtain approval for one human sign-in session. Privately read the synthetic fixture alias from the ignored local store, open the isolated sign-in page, and select Tenant A. Use browser responsive controls at 375 px and 1440 px.
+
+At each width, check that content reflows without meaningful overlap or clipping. Use Tab and Shift+Tab to verify visible focus and logical order. At the narrow width, activate the workspace menu with Enter, navigate to Projects, and use Escape to dismiss the menu when open. At desktop width, use the sidebar links with the keyboard. Record any focus loss, inaccessible controls, unreadable content, browser version, and local execution time. Save one sanitized screenshot per width in the ignored evidence directory. The case remains NOT RUN until a human reports observations.

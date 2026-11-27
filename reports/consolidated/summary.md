@@ -8,9 +8,9 @@ Each suite uses its latest selected local artifact, with its own timestamp. Earl
 
 | Suite | Evidence time (Asia/Colombo) | PASS | FAIL | SKIPPED | BLOCKED | NOT RUN |
 | --- | --- | --- | --- | --- | --- | --- |
-| JUnit and Mockito framework unit | 2026-11-27T02:17:30+05:30 | 9 | 0 | 0 | 0 | 0 |
+| JUnit and Mockito framework unit | 2026-11-27T14:48:28+05:30 | 9 | 0 | 0 | 0 | 0 |
 | Selenium browser | 2026-11-27T02:07:13+05:30 | 9 | 0 | 0 | 0 | 0 |
-| REST Assured | 2026-11-27T02:17:35+05:30 | 16 | 0 | 0 | 0 | 0 |
+| REST Assured | 2026-11-27T14:35:46+05:30 | 18 | 0 | 0 | 0 | 0 |
 | PostgreSQL JDBC | 2026-11-27T02:07:13+05:30 | 8 | 0 | 0 | 0 | 0 |
 | Playwright browser and GET | 2026-11-27T02:08:43+05:30 | 15 | 0 | 0 | 0 | 0 |
 | Newman requests | 2026-11-27T02:07:52+05:30 | 14 | 0 | 0 | 0 | 0 |

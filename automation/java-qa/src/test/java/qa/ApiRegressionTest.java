@@ -189,4 +189,26 @@ class ApiRegressionTest {
             get("member-b", path, 404);
         }
     }
+
+    @Test void projectAnalyticsOverviewUsesScopedFixtureAndRejectsOtherTenant() throws Exception {
+        String path = project + "/analytics/overview";
+        var overview = get("member-a1", path, 200);
+        assertTrue(runtime.baseline("org-a").equals(ResponseChecks.uuid(overview, "organizationId")));
+        assertTrue(runtime.baseline("a1").equals(ResponseChecks.uuid(overview, "projectId")));
+        assertTrue(overview.path("totalTasks").isIntegralNumber());
+        assertEquals(4, overview.path("totalTasks").asInt());
+        get("member-b", path, 404);
+    }
+
+    @Test void activityShowsTheKnownCompletedSprintWithActorAttribution() throws Exception {
+        String path = work + "/activity?type=SPRINT_COMPLETED&projectId=" + runtime.disposable("project");
+        var events = ResponseChecks.items(get("member-a1", path, 200));
+        assertEquals(1, events.size());
+        var event = events.get(0);
+        assertEquals("SPRINT_COMPLETED", event.path("type").asText());
+        assertEquals("SPRINT", event.path("source").asText());
+        assertTrue(runtime.disposable("project").equals(ResponseChecks.uuid(event, "projectId")));
+        assertTrue(runtime.account("owner-a").subject().equals(ResponseChecks.uuid(event, "actorId")));
+        assertDoesNotThrow(() -> java.time.OffsetDateTime.parse(ResponseChecks.text(event, "createdAt")));
+    }
 }

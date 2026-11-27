@@ -97,3 +97,9 @@ Local Actionlint validation passed both workflows. All database-free CI equivale
 The network-disabled ZAP 2.17.0 container completed offline analysis of five anonymous responses. Five passive alert types were reviewed as observations or candidate findings. No new vulnerability was confirmed. Genuine expired-token verification and application invitation email delivery remain BLOCKED. Performance evidence remains the prior bounded JMeter run. [ZAP assessment](../reports/test-results/batch-5-zap.md) · [Consolidated report](../reports/consolidated/summary.md)
 
 Coverage is 19 full and five partial across the same 24 requirements. Human results remain 2 PASS and 25 NOT RUN. [Focused human batch](test-execution-guide.md#remaining-human-usability-batch)
+
+## Batch 6 release review
+
+The database-free CI equivalents passed locally. REST Assured passed 18 tests, including two new read-only cases for sprint completion attribution and analytics tenant scope. Both previous fixture snapshots matched. Human execution remains 2 PASS and 25 NOT RUN. Coverage remains 19 full and five partial. [Batch 6 evidence](../reports/test-results/accelerated-batch-6.md) · [Exact gaps](release-coverage.md)
+
+The release audit and procedure document the Git identity, permission, and license decisions. GitHub-hosted workflow execution remains unverified. [Release audit](public-release-audit.md) · [Publication procedure](publication-procedure.md)

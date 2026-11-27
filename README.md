@@ -2,8 +2,6 @@
 
 ![Java target 21](https://img.shields.io/badge/Java-target%2021-8d493a)
 ![Playwright](https://img.shields.io/badge/Browser-Playwright%20%2B%20Selenium-287c63)
-![Maven](https://img.shields.io/badge/Build-Maven-294c78)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-31648a)
 
 Independent QA engineering portfolio for ProjectFlow, an organization-scoped project and task workspace. The repository contains test designs, automation, controlled synthetic fixtures and sanitized run evidence. The application and its deployment are managed separately.
 
@@ -64,14 +62,14 @@ Use the [bounded performance procedure](performance-testing/jmeter/README.md) an
 ## Latest verified results
 
 - **Human execution:** 2 PASS and 25 NOT RUN. Responsive usability and keyboard navigation remain the focused human batch.
-- **Automated execution:** See the [consolidated HTML report](reports/consolidated/index.html) and [Markdown summary](reports/consolidated/summary.md) for suite timestamps and results. Suites overlap, so counts are reported per framework.
+- **Automated execution:** The latest REST Assured suite passed 18/18 and the framework unit suite passed 9/9. See the [consolidated HTML report](reports/consolidated/index.html) and [Markdown summary](reports/consolidated/summary.md) for suite timestamps and results. Suites overlap, so counts are reported per framework.
 - **Performance:** JMeter completed 165 local GET samples with zero errors. The 5-user short sustained stage observed P95 **28 ms** and **4.65 requests/s**. [Workload and metrics](reports/test-results/batch-4-performance.md)
 - **Security:** Scope covers known authentication and permission controls, tenant isolation, headers, CORS, logout and passive observations. Expired-token runtime verification and application invitation email delivery remain blocked. [Security assessment](reports/test-results/batch-4-security.md) · [Offline ZAP procedure](security-testing/zap/README.md)
 
-Requirement-level coverage and remaining variation are tracked in the [matrix](docs/requirements-traceability.md). The [test summary](docs/test-summary-report.md) keeps historical batches and human execution separate.
+**Requirements:** 19 full and 5 partial across 24 cataloged requirements. Case-level evidence and remaining variation are tracked in the [matrix](docs/requirements-traceability.md). The [test summary](docs/test-summary-report.md) keeps historical batches and human execution separate.
 
 ## CI and publication
 
 The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. A GitHub-hosted execution remains unverified. [Workflow guide](.github/workflows/README.md)
 
-Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) records repository integrity, licensing and Git identity decisions that remain before publication.
+Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) and [release procedure](docs/publication-procedure.md) record the identity, licensing and permission decisions that remain.

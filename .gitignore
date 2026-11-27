@@ -121,3 +121,4 @@ Thumbs.db
 /ci-reports/
 !/reports/test-results/accelerated-batch-5.md
 !/reports/test-results/batch-5-zap.md
+!/reports/test-results/accelerated-batch-6.md

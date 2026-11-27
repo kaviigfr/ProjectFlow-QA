@@ -438,6 +438,11 @@ Run in the order below to preserve the baseline for initial observations. For ad
 
 ## Remaining human usability batch
 
-**TC-UI-001 / REQ-UI-001** uses Member A1 in Tenant A. Obtain approval for one human sign-in session. Privately read the synthetic fixture alias from the ignored local store, open the isolated sign-in page, and select Tenant A. Use browser responsive controls at 375 px and 1440 px.
+**TC-UI-001 / REQ-UI-001** · Member A1 · Tenant A. One valid human sign-in and local session creation are approved. Use a fresh browser profile and stay in the isolated workspace. Stop if sign-in fails. No other persistent writes are in scope.
 
-At each width, check that content reflows without meaningful overlap or clipping. Use Tab and Shift+Tab to verify visible focus and logical order. At the narrow width, activate the workspace menu with Enter, navigate to Projects, and use Escape to dismiss the menu when open. At desktop width, use the sidebar links with the keyboard. Record any focus loss, inaccessible controls, unreadable content, browser version, and local execution time. Save one sanitized screenshot per width in the ignored evidence directory. The case remains NOT RUN until a human reports observations.
+1. Open `http://localhost:53000/login`. Before signing in, Tab through the email field, password field and Sign in button. Check that each control has a label and visible focus. Retrieve the `member-a1` credentials privately from the ignored fixture store and submit once.
+2. Select Tenant A. At **375 CSS px**, check that text and primary controls stay readable, with no clipping or horizontal page scrolling. Tab to the workspace menu, open it with Enter, navigate to Projects, and reopen it to check that Escape closes it and restores focus to the toggle.
+3. At **1440 CSS px**, use the keyboard to open **My Tasks** from the sidebar. Confirm that focus is visible and Tab and Shift+Tab traverse the page in a sensible order. Inspect the Search and Project filter labels. Use the Project filter with the keyboard, verify the result updates, and clear it. Leave data unchanged.
+4. Record any usability obstacle, form control without a usable label, focus loss, or keyboard trap. Note browser and version, execution time with time zone, and one sanitized screenshot filename per width. Report what happened instead of grading from the automated viewport checks alone.
+
+The case remains **NOT RUN** pending human observations.

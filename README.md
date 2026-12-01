@@ -14,7 +14,9 @@ Independent QA engineering portfolio for ProjectFlow, an organization-scoped pro
 | Local Auth and Mailpit | Ports `58000` and `58025` | Synthetic sessions and local account confirmation |
 | PostgreSQL | Loopback port `56432` | Migration history, data integrity and fixture preservation |
 
-The [staged runtime baseline](docs/qa-runtime-baseline.md) records inspected source differences and artifact fingerprints. Exact equivalence to a Git build is unverified.
+Official target: [ProjectFlow v1.0.0-beta.1](https://github.com/kaviigfr/ProjectFlow/releases/tag/v1.0.0-beta.1), commit `f677d948eb169794e6c91accf5d11a3b7dbbe0fb` (AGPL-3.0-only). See the [beta compatibility and verification report](docs/official-beta-compatibility.md).
+
+The historical [staged runtime baseline](docs/qa-runtime-baseline.md) records inspected source differences and artifact fingerprints. Exact equivalence to a Git build is unverified.
 
 ## QA objectives and strategy
 
@@ -59,7 +61,9 @@ python3 scripts/consolidate.py --local --output reports/consolidated
 
 Use the [bounded performance procedure](performance-testing/jmeter/README.md) and [security procedure](security-testing/README.md) for separate runs. Disposable write runners require explicit scope authorization and refuse replay.
 
-## Latest verified results
+## Verified results
+
+The targeted beta run passed 36 upstream frontend fixture tests and 11 upstream backend tests. Three independent profile-contract checks and nine QA framework unit tests also passed. Historical browser, API, security and benchmark results below retain their original runtime attribution.
 
 - **Human execution:** 2 PASS and 25 NOT RUN. Responsive usability and keyboard navigation remain the focused human batch.
 - **Automated execution:** The latest REST Assured suite passed 18/18 and the framework unit suite passed 9/9. See the [consolidated HTML report](reports/consolidated/index.html) and [Markdown summary](reports/consolidated/summary.md) for suite timestamps and results. Suites overlap, so counts are reported per framework.
@@ -70,6 +74,6 @@ Use the [bounded performance procedure](performance-testing/jmeter/README.md) an
 
 ## CI and publication
 
-The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. A GitHub-hosted execution remains unverified. [Workflow guide](.github/workflows/README.md)
+The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. Fresh live QA automation still needs Docker and newly provisioned Auth and Mailpit fixtures. A GitHub-hosted execution remains unverified. [Workflow guide](.github/workflows/README.md)
 
 Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) and [release procedure](docs/publication-procedure.md) record the identity, licensing and permission decisions that remain.

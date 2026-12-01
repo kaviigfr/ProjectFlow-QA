@@ -1,6 +1,6 @@
-# ProjectFlow test strategy template
+# ProjectFlow QA test strategy
 
-**Status** Draft. The approaches below are proposed for review.
+The official compatibility target is [ProjectFlow v1.0.0-beta.1](official-beta-compatibility.md). Keep the dated staged-runtime results and exact-beta results separate. Rerun only the affected contract and workflow checks before live acceptance on fresh synthetic fixtures.
 
 ## Risk and prioritization
 

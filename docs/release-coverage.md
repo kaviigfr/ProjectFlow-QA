@@ -25,3 +25,7 @@ The three cases brought the REST Assured suite to 16 passing tests. The catalog 
 | REQ-SEC-001 | Analytics overview allowed the authorized fixture member and returned 404 to the other tenant. Additional nested routes, including workload and sprint analytics and other chat resources, remain untested. |
 
 The catalog remains 19 full and five partial. Human evidence must come from the [focused usability batch](test-execution-guide.md#remaining-human-usability-batch).
+
+## Official beta supplemental regression
+
+The [exact-beta check results](official-beta-compatibility.md#what-the-targeted-backend-run-adds) add fixture evidence for direct ADMIN denial and author-only deletion. Organization-wide estimate and sprint-edit projections, nested live chat, and human usability remain open. The original 19 full and five partial mappings describe the historical QA suite.

@@ -103,3 +103,7 @@ Coverage is 19 full and five partial across the same 24 requirements. Human resu
 The database-free CI equivalents passed locally. REST Assured passed 18 tests, including two new read-only cases for sprint completion attribution and analytics tenant scope. Both previous fixture snapshots matched. Human execution remains 2 PASS and 25 NOT RUN. Coverage remains 19 full and five partial. [Batch 6 evidence](../reports/test-results/accelerated-batch-6.md) · [Exact gaps](release-coverage.md)
 
 The release audit and procedure document the Git identity, permission, and license decisions. GitHub-hosted workflow execution remains unverified. [Release audit](public-release-audit.md) · [Publication procedure](publication-procedure.md)
+
+## December 1 official beta review
+
+Exact-beta supplemental checks passed 36 frontend and 11 backend tests. The independent QA profile contract passed 3 tests and the QA framework passed 9. Historical results and human execution totals retain their original scope. See [beta results](official-beta-compatibility.md).

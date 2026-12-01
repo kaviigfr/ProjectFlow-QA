@@ -19,7 +19,7 @@ The following source files are independently authored framework candidates. The 
 - `automation/java-qa/src/main/java/qa/ResponseChecks.java`
 - `automation/java-qa/src/test/java/qa/FrameworkUnitTest.java`
 
-The [draft MIT text](proposed-mit-license.txt) retains a placeholder copyright holder and year. If approved, publish the final notice with an explicit file scope. The proposal excludes application source, ProjectFlow-specific documentation and results, team materials, and upstream packages and notices. [MIT license reference](https://opensource.org/license/mit)
+The [draft MIT text](proposed-mit-license.txt) records the proposed holder Kavija Abesinghe (2026). If approved, publish the final notice with an explicit file scope. The proposal excludes application source, ProjectFlow-specific documentation and results, team materials, and upstream packages and notices. [MIT license reference](https://opensource.org/license/mit)
 
 ## Before publication
 
@@ -29,4 +29,25 @@ The [draft MIT text](proposed-mit-license.txt) retains a placeholder copyright h
 - [ ] If clearance is unavailable, approve a concrete generalization, redaction, or exclusion plan and review the complete candidate history afterward.
 - [ ] Review third-party notices, then authorize publication of the exact verified candidate separately.
 
-No materials were removed or licensed in this preparation.
+No effective license was applied. The holder and year are supplied. File-level ownership and the final grant remain pending.
+
+
+## Review against the official beta
+
+The [application license](https://github.com/kaviigfr/ProjectFlow/blob/v1.0.0-beta.1/LICENSE)
+covers the application's original source under AGPL-3.0-only. References to
+its public release, interoperable API calls and independent assertions do
+not establish that any copied or adapted material may be licensed as MIT.
+Retain upstream notices wherever such material is included. The new
+[profile contract suite](../automation/contract/profile-update.test.mjs)
+imports the public application module from a separate checkout at runtime.
+It does not redistribute an application module. Keep it outside the generic
+MIT framework list pending clearance of ProjectFlow-specific automation.
+
+| Material | Publication decision |
+| --- | --- |
+| Five framework files identified above | Exact proposed MIT scope. Confirm independent ownership and clear embedded application references before applying the grant. |
+| Application-specific test cases, framework adapters and contract documentation | Confirm provenance and publication rights. Public application source is available on its own terms. Apply AGPL-compatible handling if copied or adapted covered material is identified. |
+| Security and performance evidence | Historical reports are sanitized summaries with local workload limits. Obtain clearance for public result disclosure and runtime details or explicitly approve historical removal. |
+| Runtime fingerprints and fixture evidence | Raw evidence stays private. Coordinated permission is still needed for the tracked sanitized summaries and runtime fingerprint details. |
+| Third-party tooling and dependencies | External packages remain under upstream terms. No dependency binaries are tracked. |

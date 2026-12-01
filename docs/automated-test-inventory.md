@@ -37,3 +37,7 @@ See the [Batch 3 results](../reports/test-results/accelerated-batch-3.md), [cove
 - [Consolidator](../scripts/consolidate.py) renders selected local artifacts and CI unit counters into sanitized HTML and Markdown.
 - The [REST Assured suite](../automation/java-qa/src/test/java/qa/ApiRegressionTest.java) added three scoped read-only cases, bringing its current count to 16 PASS.
 - [Offline ZAP](../security-testing/zap/README.md) passively reviewed five captured anonymous responses with container networking disabled. [Batch 5 evidence](../reports/test-results/accelerated-batch-5.md)
+
+## Official beta contract
+
+The [display-name adapter tests](../automation/contract/profile-update.test.mjs) run against explicitly selected ProjectFlow source with injected session and fetch dependencies. See [the beta report](official-beta-compatibility.md) for the command and targeted upstream suites.

@@ -76,3 +76,7 @@ Three REST Assured checks passed for name-sorted My Tasks continuation, filtered
 ## Batch 6 release review
 
 REST Assured now has 18 passed tests. The two added read-only checks verify completion-event attribution and tenant-scoped analytics overview. Both strengthen existing partial requirements. The catalog remains 19 full and five partial. [Final evidence](../reports/test-results/accelerated-batch-6.md)
+
+## Official beta supplemental evidence
+
+The exact-beta fixture run covers direct ADMIN rejection and comment deletion at the application integration level. It also strengthens Activity Feed and nested analytics and sprint boundaries. The historical independent QA catalog remains 19 full and five partial, with 2 human PASS and 25 NOT RUN. See [the separate beta mapping](official-beta-compatibility.md).

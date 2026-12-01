@@ -4,7 +4,11 @@ Local isolated ProjectFlow runtime on ports 53000, 58080, 58000 and 58025.
 
 Each suite uses its latest selected local artifact, with its own timestamp. Earlier runs remain in the archived batch reports. Counts overlap across frameworks and are not unique requirement totals.
 
-## Suite results
+## Official beta supplement
+
+Exact-beta regression on December 1, 2026: 36 frontend and 11 backend tests passed. The independent display-name contract passed 3 tests and the QA framework passed 9. Zero failures or skips were observed in those suites. The tables below retain the historical staged-runtime results and their original dates. [Scope and remaining checks](../../docs/official-beta-compatibility.md).
+
+## Historical suite results
 
 | Suite | Evidence time (Asia/Colombo) | PASS | FAIL | SKIPPED | BLOCKED | NOT RUN |
 | --- | --- | --- | --- | --- | --- | --- |

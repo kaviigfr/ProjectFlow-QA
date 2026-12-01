@@ -38,3 +38,7 @@ The approved disposable API cases returned 403 for an assigned MEMBER's non-stat
 | ZAP passive scan | NOT RUN. No local executable, desktop app, or existing image was available. |
 
 No external traffic, active scanning, crawling, callback or destructive probing was used. Application invitation email delivery remains BLOCKED. Raw private execution data is under `fixtures/.local/security/`. [ZAP local passive procedure](../../security-testing/zap/README.md)
+
+## Official beta applicability
+
+The observations above belong to the historical isolated run. New [beta fixture checks](../../docs/official-beta-compatibility.md) verify selected role, tenant and recovery decisions. Genuine local Auth recovery, provider-token expiry and broader live QA security acceptance remain pending.

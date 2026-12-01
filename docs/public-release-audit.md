@@ -26,3 +26,13 @@ Third-party packages remain governed by their own terms. Retain upstream notices
 The [publication procedure](publication-procedure.md) uses the exact GitHub-issued address in a separately approved clone and verifies the unchanged release tree before a normal push.
 
 The [clearance checklist and exact MIT candidate scope](publication-clearance.md) govern the release decision.
+
+## Official beta candidate review
+
+The candidate uses the confirmed GitHub noreply identity throughout its reachable
+commit metadata. The public QA destination was empty when queried. The
+[official app release](official-beta-compatibility.md) is public and has a verified
+source pin. Historical evidence and program-specific assertions remain subject to
+the [clearance checklist](publication-clearance.md). Trackable release-source
+changes carry no raw traffic, credentials, screenshots, dumps or application
+source.

@@ -26,3 +26,7 @@ Throughput is calculated from first request start to last completion. Percentile
 No health, repeated error, resource or watchdog guard tripped. CPU and RSS are sampled process observations and exclude database and container overhead. The faster later stages may reflect warmed caches or runtime state. The baseline's 12 samples make tail percentiles coarse.
 
 These measurements describe the local staged runtime, fixed dataset and single reused identity. Production throughput, multi-identity contention and capacity limits were outside this benchmark. Raw JTL and logs stay under `fixtures/.local/jmeter/20261127-020420/`.
+
+## Official beta applicability
+
+These samples belong to the historical isolated runtime and are not beta benchmarks. No new load was applied. The [beta report](../../docs/official-beta-compatibility.md) provides the current regression evidence and fixture limitations.

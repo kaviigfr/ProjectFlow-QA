@@ -4,15 +4,14 @@ The original private checkout and its fixture data are preserved. The sanitized
 release clone uses the confirmed GitHub noreply identity. The public destination
 `kaviigfr/ProjectFlow-QA` existed and was empty when checked on December 1, 2026.
 
-Complete the [publication clearance](publication-clearance.md) and approve the
-exact final commit and push separately. If approval requires removing a
-historical file, prepare a new sanitized clone and rescan its complete history.
-Use the [official beta compatibility report](official-beta-compatibility.md)
-for the application revision and current evidence.
+The [publication clearance](publication-clearance.md) records the approved scope.
+The [beta compatibility report](official-beta-compatibility.md) records the
+application revision and test evidence.
 
-With approval, run from the final sanitized QA candidate. Set
-`QA_EXPECTED_SHA` to the exact cleared commit. If the destination has acquired
-refs, stop and review them before any push.
+Before the initial push, set `QA_EXPECTED_SHA` to the full final candidate SHA
+recorded in the publication handoff. A commit cannot contain its own hash. After
+publication, the `v1.0.0` release tag records that exact commit and can be used
+to recover the pin in a checkout that has fetched the tag.
 
 ```sh
 set -eu
@@ -21,13 +20,16 @@ test "$(git rev-parse HEAD)" = "$QA_EXPECTED_SHA"
 test "$(git branch --show-current)" = main
 test -z "$(git status --porcelain)"
 test "$(git remote get-url origin)" = https://github.com/kaviigfr/ProjectFlow-QA.git
+test "$(git remote get-url --push origin)" = https://github.com/kaviigfr/ProjectFlow-QA.git
 test "$(git config user.email)" = 178264575+kaviigfr@users.noreply.github.com
 test "$(gh api repos/kaviigfr/ProjectFlow-QA --jq '.full_name == "kaviigfr/ProjectFlow-QA" and (.private|not)')" = true
 python3 scripts/repo-checks.py validate
 python3 scripts/repo-checks.py scan --history
-test -z "$(git ls-remote --refs origin)"
-git push --dry-run origin HEAD:refs/heads/main
-git push origin HEAD:refs/heads/main
+git fsck --full
+remote_refs=$(git ls-remote origin)
+test -z "$remote_refs"
+git -c push.followTags=false push --dry-run origin "${QA_EXPECTED_SHA}:refs/heads/main"
+git -c push.followTags=false push origin "${QA_EXPECTED_SHA}:refs/heads/main"
 test "$(gh api repos/kaviigfr/ProjectFlow-QA/branches/main --jq .commit.sha)" = "$QA_EXPECTED_SHA"
 gh run list -R kaviigfr/ProjectFlow-QA --workflow ci.yml --branch main --commit "$QA_EXPECTED_SHA"
 ```
@@ -37,3 +39,11 @@ Watch the exact database-free run with
 Verify the public README and only the sanitized unit counts and report
 artifacts. The separately gated live workflow requires fresh isolated fixtures
 and separate runner authorization.
+
+After all database-free jobs pass, publish the source-only release against
+`QA_EXPECTED_SHA`. Verify the release pin from a checkout that has fetched the
+public tags.
+
+```sh
+test "$(git rev-parse 'refs/tags/v1.0.0^{commit}')" = "$QA_EXPECTED_SHA"
+```

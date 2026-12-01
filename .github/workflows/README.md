@@ -11,4 +11,4 @@ python3 scripts/consolidate.py --unit-only --output ci-reports/unit
 python3 scripts/consolidate.py --ci-unit ci-reports/unit/unit.json --output ci-reports/public
 ```
 
-The local workflow schema check uses Actionlint. GitHub-hosted execution, runner registration and hosted connectivity are unverified. Review environment protection and operator ownership before enabling the gated job.
+The local workflow schema check uses Actionlint. See the public workflow runs for GitHub-hosted database-free results. Review environment protection and operator ownership before enabling the gated job.

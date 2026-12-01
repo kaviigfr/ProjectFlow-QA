@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Kavija Abesinghe
+// SPDX-License-Identifier: MIT
+
 package qa;
 
 import com.fasterxml.jackson.databind.ObjectMapper;

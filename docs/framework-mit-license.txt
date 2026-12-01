@@ -1,5 +1,10 @@
-PROPOSAL ONLY — not an effective license grant.
-For the exact proposed QA code scope, see publication-clearance.md.
+Scope: The MIT grant below applies only to these five files in ProjectFlow QA:
+
+automation/java-qa/src/main/java/qa/AuthClient.java
+automation/java-qa/src/main/java/qa/Environment.java
+automation/java-qa/src/main/java/qa/FixtureData.java
+automation/java-qa/src/main/java/qa/ResponseChecks.java
+automation/java-qa/src/test/java/qa/FrameworkUnitTest.java
 
 MIT License
 

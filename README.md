@@ -74,6 +74,10 @@ The targeted beta run passed 36 upstream frontend fixture tests and 11 upstream 
 
 ## CI and publication
 
-The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. Fresh live QA automation still needs Docker and newly provisioned Auth and Mailpit fixtures. A GitHub-hosted execution remains unverified. [Workflow guide](.github/workflows/README.md)
+The database-free workflow validates the repository, scans for secrets, runs framework unit tests, checks Playwright and Postman files, and generates sanitized reports. A distinct manual workflow requires a preconfigured isolated runner, explicit opt-in, and an approved workspace. GitHub-hosted runners have no path to the Mac's loopback services. The workflows have been validated locally. Fresh live QA automation still needs Docker and newly provisioned Auth and Mailpit fixtures. [Database-free CI runs](https://github.com/kaviigfr/ProjectFlow-QA/actions/workflows/ci.yml) · [Workflow guide](.github/workflows/README.md)
 
-Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) and [release procedure](docs/publication-procedure.md) record the identity, licensing and permission decisions that remain.
+Local benchmarks apply to the reviewed runtime and fixture workload. Production capacity and deployment behavior remain unassessed. The [publication audit](docs/public-release-audit.md) and [release procedure](docs/publication-procedure.md) record the publication checks.
+
+## Licensing
+
+Copyright © 2026 Kavija Abesinghe. The MIT grant applies to five Java QA framework files. ProjectFlow application source remains under AGPL-3.0-only and external tools and dependencies retain their upstream terms. [MIT notice and exact scope](docs/framework-mit-license.txt) · [Publication clearance](docs/publication-clearance.md)
